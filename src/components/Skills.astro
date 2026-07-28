@@ -1,0 +1,105 @@
+<section class="skills-section">
+		<div class="card">
+			<h2 class="heading">My Skills</h2>
+			<div class="skills-row">
+				<div class="skill-col">
+					<div class="skill-image skill-image--dev" aria-hidden="true" >
+						<img src="/images/dev_skills.png" alt="development skills" />
+					</div>
+					
+				</div>
+				<div class="skill-col skill-col--right">
+					<div class="skill-image skill-image--design" aria-hidden="true" >
+						<img src="/images/design_skills.png" alt="design skills" />
+					</div>
+				</div>
+			</div>
+		</div>
+</section>
+
+<style>
+	.skills-section {
+		padding:0 60px;
+		display: flex;
+		justify-content: center;
+	}
+
+	.card {
+		background: var(--card-bg);
+		width: 100%;
+		border-radius: 24px;
+		padding: 80px 60px;
+		display: flex;
+		flex-direction: column;
+		gap: 40px;
+		max-width: 1500px;
+	}
+
+	.skills-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.skill-col {
+		flex: 1;
+		min-width: 280px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 24px;
+	}
+
+	.skill-col--right {
+		align-items: center;
+	}
+
+	.skill-image {
+		width: 100%;
+		max-width: 480px;
+		border-radius: 16px;
+	}
+
+	.skill-image--dev {
+		transform: rotate(-3deg);
+	}
+
+	.skill-image--design {
+		transform: rotate(3deg);
+	}
+
+	.skill-label {
+		font-family: 'Otomanopee One', cursive;
+		font-size: 20px;
+		color: var(--text-main);
+		text-align: center;
+	}
+	.skill-image img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	display: block;
+}
+
+@media (max-width: 1024px) {
+	.projects-section {
+		padding: 0 40px;
+	}
+}
+
+	@media (max-width: 767px) {
+		.skills-section {
+		padding:0 16px;
+	}
+		.card {
+			padding: 40px 24px;
+		}
+		.skill-image {
+			height: 220px;
+		}
+		.skills-row {
+			flex-direction: column-reverse;
+			gap: 40px;
+		}
+	}
+</style>

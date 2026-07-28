@@ -1,0 +1,40 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import Projects from '../components/Projects.astro';
+import About from '../components/About.astro';
+import Toolbox from '../components/Toolbox.astro';
+import CodingLanguages from '../components/CodingLanguages.astro';
+import Skills from '../components/Skills.astro';
+import Certificates from '../components/Certificates.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+---
+
+<Layout title="Akshatha — UI/UX Designer | Software Engineer">
+	<Navbar />
+	<main>
+		<Hero />
+		<Projects />
+		<About />
+		<Toolbox />
+		<CodingLanguages />
+		<Skills />
+		<Certificates />
+	</main>
+	<Footer />
+</Layout>
+
+<style>
+	main {
+		display: flex;
+		flex-direction: column;
+		gap: 80px;
+	}
+	 @media (max-width: 900px) {
+		main {
+			gap: 40px;
+		}
+	 }
+</style>

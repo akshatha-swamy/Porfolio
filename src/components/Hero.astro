@@ -1,0 +1,155 @@
+<section class="hero">
+  <div class="doodles">
+    <div class="flex md:flex-col justify-between doodle-box">
+      <div class="doodle doodle--headphone flex justify-end" aria-hidden="true">
+		<img
+			class="md:w-1/2"
+			src="/images/headphone_default.png"
+			alt="Headphone"
+			onmouseenter="this.src='/images/headphone_hover.png'"
+			onmouseleave="this.src='/images/headphone_default.png'"
+			/>
+      </div>
+      <div class="doodle doodle--folder flex justify-center" aria-hidden="true">
+		<img
+			class="md:w-1/4"
+			src="/images/file_default.png"
+			alt="File"
+			onmouseenter="this.src='/images/file_hover.png'"
+			onmouseleave="this.src='/images/file_default.png'"
+			/>
+       
+      </div>
+      <div class="doodle doodle--paint flex justify-end" aria-hidden="true">
+		<img
+		class="md:w-3/4"
+			src="/images/paint_default.png"
+			alt="Paint"
+			onmouseenter="this.src='/images/paint_hover.png'"
+			onmouseleave="this.src='/images/paint_default.png'"
+			/>
+    
+      </div>
+    </div>
+    <div class="flex flex-col justify-between doodle-box">
+      <div class="doodle doodle--plant flex justify-center" aria-hidden="true">
+		<img
+			class="w-3/4"
+			src="/images/plant_default.png"
+			alt="Plant"
+			onmouseenter="this.src='/images/plant_hover.png'"
+			onmouseleave="this.src='/images/plant_default.png'"
+			/>
+      </div>
+      <div class="title-block flex flex-col justify-center">
+        <p class="name">AKSHATHA</p>
+        <p class="role">UI UX Designer | Software Engineer</p>
+      </div>
+      <div class="doodle doodle--notebook flex justify-center" aria-hidden="true">
+		<img
+			class="w-1/2"
+			src="/images/notebook_default.png"
+			alt="notebook"
+			onmouseenter="this.src='/images/notebook_hover.png'"
+			onmouseleave="this.src='/images/notebook_default.png'"
+			/>
+      </div>
+    </div>
+    <div class="flex md:flex-col justify-between doodle-box">
+      <div class="doodle doodle--sticky flex justify-start" aria-hidden="true">
+		<img
+			class="md:w-1/2"
+			src="/images/notes_default.png"
+			alt="notes"
+			onmouseenter="this.src='/images/notes_hover.png'"
+			onmouseleave="this.src='/images/notes_default.png'"
+			/>
+
+      </div>
+      <div class="doodle doodle--figma flex justify-center" aria-hidden="true">
+		<img
+			class="md:w-1/4 rotate-[-21deg]"
+			src="/images/figma_default.png"
+			alt="figma"
+			onmouseenter="this.src='/images/figma_hover.png'"
+			onmouseleave="this.src='/images/figma_default.png'"
+			/>
+      </div>
+      <div class="doodle doodle--sticker" aria-hidden="true">
+		<img
+			class="md:w-1/2 rotate-4"
+			src="/images/cat_default.png"
+			alt="cat"
+			onmouseenter="this.src='/images/cat_hover.png'"
+			onmouseleave="this.src='/images/cat_default.png'"
+			/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+	background-image: url("/images/baanner.png");
+  }
+
+  .doodle-box{
+	width:367px;
+  }
+
+  .doodles {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 27px;
+    width: 100%;
+    max-width: 1158px;
+    height: 648px;
+    padding:60px;
+  }
+
+
+
+  .title-block {
+    text-align: center;
+  }
+
+  .name {
+    font-family: "Otomanopee One", cursive;
+    color: var(--accent);
+    font-size: 64px;
+    line-height: 1.1;
+  }
+
+  .role {
+    font-family: "Poppins", sans-serif;
+    font-weight: 500;
+    font-size: 20px;
+    color: var(--text-black);
+    margin-top: 6px;
+  }
+  
+
+  @media (max-width: 767px) {
+    .hero {
+      height: 100vh;
+      padding: 120px 0 60px;
+    }
+    .doodles {
+	flex-direction: column;
+      height: auto;
+      padding: 0 16px;
+      gap: auto;
+    }
+    .name {
+      font-size: 44px;
+    }
+    .doodle {
+      font-size: 44px;
+    }
+  }
+</style>

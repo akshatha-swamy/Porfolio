@@ -1,0 +1,135 @@
+---
+const certs = [
+	{
+		name: 'Google  UX Design Certificate',
+		image: '/images/google_cer.png'
+	},
+	{
+		name: 'Responsive Web Design',
+		image: '/images/freecodecamp.png'
+	}
+];
+---
+
+<section class="cert-section">
+	<h2 class="heading">Certificates</h2>
+	<div class="cert-row">
+		<div class="cert-list">
+			{
+				certs.map((c, i) => (
+					<button
+						class={`cert-item ${i === 0 ? 'active' : ''}`}
+						data-image={c.image}
+					>
+						<span>{c.name}</span>
+						<svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+							<path
+								d="M7 17L17 7M17 7H8M17 7V16"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							/>
+						</svg>
+					</button>
+				))
+			}
+		</div>
+		<div class="cert-image" aria-hidden="true">
+			<img src={certs[0].image} alt="certificate preview" />
+		</div>
+	</div>
+</section>
+
+<style>
+	.cert-section {
+		padding: 60px;
+		display: flex;
+		flex-direction: column;
+		gap: 60px;
+		align-items: center;
+	}
+
+	.cert-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 40px;
+		max-width: 962px;
+		width: 100%;
+		flex-wrap: wrap;
+	}
+
+	.cert-list {
+		flex: 1;
+		min-width: 280px;
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+	}
+
+	.cert-item {
+		border: none;
+		border-radius: 16px;
+		padding: 10px 20px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		font-family: 'Poppins', sans-serif;
+		font-weight: 500;
+		font-size: 20px;
+		color: var(--text-black);
+		cursor: pointer;
+		text-align: left;
+		transition: background 0.2s;
+	}
+
+	.cert-item.active {
+		background: var(--card-bg-2);
+	}
+
+	.cert-image {
+		flex: 1;
+		min-width: 280px;
+		height: 358px;
+		border-radius: 16px;
+		overflow: hidden;
+	}
+
+	.cert-image img {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		display: block;
+	}
+
+	@media (max-width: 900px) {
+		.cert-section {
+			padding: 16px;
+		}
+	}
+</style>
+
+<script>
+	function initCerts() {
+		const buttons = document.querySelectorAll<HTMLButtonElement>('.cert-item');
+		const previewImg = document.querySelector<HTMLImageElement>('.cert-image img');
+
+		if (!previewImg) return;
+
+		buttons.forEach((btn) => {
+			btn.addEventListener('click', () => {
+				buttons.forEach((b) => b.classList.remove('active'));
+				btn.classList.add('active');
+
+				const newSrc = btn.dataset.image;
+				if (newSrc) {
+					previewImg.src = newSrc;
+				}
+			});
+		});
+	}
+
+	document.addEventListener('astro:page-load', initCerts);
+	document.addEventListener('DOMContentLoaded', initCerts);
+</script>

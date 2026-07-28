@@ -1,0 +1,108 @@
+<footer class="footer" id="contact">
+	<div class="giant-name"><img src="/images/footer_akshatha.png" alt="footer name" /></div>
+	<div class="container footer-bottom">
+		<div class="footer-left">
+			<p class="collab">Let's Collaborate !!</p>
+			<p class="thanks">Thanks for scrolling this far. <img src="/images/heart.png" alt="heart" /></p>
+		</div>
+		<div class="footer-right">
+			<p class="reach-out">Reach Out</p>
+			<div class="socials">
+				<a href="mailto:akshathaswamy3@gmail.com" aria-label="Email"><img src="/images/mail.png" alt="mail" /></a>
+				<a href="https://www.linkedin.com/in/akshatha-swamy-880210230/" aria-label="LinkedIn" target="_blank" rel="noopener"><img src="/images/linkedin.png" alt="LinkedIn" /></a>
+				<a href="https://www.instagram.com/_akshatha_swamy/?hl=en" aria-label="Instagram" target="_blank" rel="noopener"><img src="/images/instagram.png" alt="Instagram" /></a>
+			</div>
+		</div>
+	</div>
+</footer>
+
+<style>
+	.footer {
+		background: black;
+		color: white;
+		padding: 40px 60px;
+		position: relative;
+		overflow: hidden;
+		min-height: 442px;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: 24px;
+	}
+
+	.giant-name {
+		font-family: 'Otomanopee One', cursive;
+		font-size: clamp(48px, 10vw, 128px);
+		color: rgba(255, 255, 255, 0.35);
+		text-align: center;
+		white-space: pre-wrap;
+		line-height: 1;
+	}
+
+	.footer-bottom {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 20px 0;
+		flex-wrap: wrap;
+		gap: 24px;
+	}
+
+	.footer-left {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.collab {
+		font-family: 'Otomanopee One', cursive;
+		font-size: 20px;
+	}
+
+	.thanks {
+		font-size: 20px;
+		display: flex;
+		align-items: center;
+	}
+	.thanks img {
+		width: 40px;
+		margin-left: 8px;
+	}
+
+	.footer-right {
+		display: flex;
+		align-items: center;
+		gap: 40px;
+	}
+
+	.reach-out {
+		font-size: 20px;
+	}
+
+	.socials {
+		display: flex;
+		align-items: center;
+		gap: 26px;
+	}
+
+	.socials a {
+		color: white;
+		font-size: 22px;
+		text-decoration: none;
+	}
+
+	.socials a img{
+		width: 32px;
+		height: 32px;
+	}
+
+	@media (max-width: 900px) {
+		.footer {
+			padding: 40px 24px;
+		}
+		.footer-bottom {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+	}
+</style>

@@ -1,0 +1,195 @@
+---
+const hobbies = [
+	
+	{
+		name: 'Mountains',
+		link:'',
+		image: '/images/mountains.png'
+	},
+	{
+		name: 'Spotify',
+		link:'',
+		image: '/images/spotify.png'
+	},
+	{
+		name: 'Vlogs',
+		link:'',
+		image: '/images/vlogs.png'
+	},
+	{
+		name: 'Vibe Code',
+		link:'',
+		image: '/images/vibe_code.png'
+	}
+]
+---
+
+<section class="about-section w-full flex flex-col items-center" id="about">
+		<div class="card">
+			<h2 class="heading">About Me</h2>
+		<div class="about-content w-full">
+			<div class="about-portrait" aria-hidden="true">
+			<a class= "flex justify-center" href="https://www.linkedin.com/in/akshatha-swamy-880210230/" target="_blank" rel="noopener noreferrer">
+				<img class="w-3/4"
+			src="/images/about_default.png"
+			alt="about image"
+			onmouseenter="this.src='/images/about_hover.png'"
+			onmouseleave="this.src='/images/about_default.png'"
+			/></a>
+			</div>
+			<div class="about-text">
+				<p>
+					Hi, I'm Akshatha, a UI/UX Designer with a software engineering background who
+					enjoys turning complex ideas into intuitive digital experiences. I believe
+					great design happens when empathy, creativity, and technology come together to
+					solve real problems.
+				</p>
+				<p>
+					My journey started in software engineering, where I learned how products are
+					built. Over time, I became fascinated by how thoughtful design shapes the way
+					people interact with technology. Today, I combine my technical understanding
+					with user-centered design to create experiences that are both functional and
+					enjoyable.
+				</p>
+				<div class="hobbies">
+					{
+						hobbies.map((h) => (
+							<div class="hobby-card">
+								<div class="hobby-icon flex justify-center" aria-hidden="true">
+									<img src={h.image} alt={h.name} />
+								</div>
+								<p>{h.name}</p>
+							</div>
+						))
+					}
+				</div>
+			</div>
+		</div>
+		</div>
+		
+</section>
+
+<style>
+	.about-section {
+		padding: 0  80px;
+		
+	}
+	.heading{
+		text-align:left;
+	}
+	.about-content {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 60px;
+		margin-top: 40px;
+	}
+
+	.card{
+		max-width: 1500px;
+	}
+	
+
+
+	.about-portrait {
+		flex: 2;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
+
+	.about-text {
+		flex: 3;
+		display: flex;
+		flex-direction: column;
+		gap: 32px;
+	}
+
+	.about-text p {
+		font-size: 20px;
+		line-height: 30px;
+	}
+
+	.hobbies {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 24px;
+	}
+
+	.hobby-card {
+		background: var(--card-bg-2);
+		display: flex;
+		align-items: center;
+		gap: 20px;
+		padding: 10px;
+		border-radius: 16px;
+		width: 272px;
+	}
+
+	.hobby-icon {
+		width: 60px;
+		height: 60px;
+		border-radius: 12px;
+		flex-shrink: 0;
+	}
+
+	.hobby-card p {
+		font-family: 'Otomanopee One', cursive;
+		font-size: 20px;
+		color: var(--text-black);
+	}
+
+	@media (max-width: 1024px) {
+		.about-section {
+		padding: 0  40px;
+		}
+		.heading{
+		text-align:center;
+		}
+		.about-content {
+			flex-direction: column;
+		}
+		.about-portrait {
+			width: 100%;
+			max-width: 380px;
+			height: 380px;
+		}
+		.hobby-card{
+			justify-content: center;
+		}
+		.about-text p {
+			text-align: center;
+		}
+		.hobbies {
+		justify-content: center;
+
+		}
+	}
+
+	@media (max-width: 767px) {
+		.about-section {
+		padding: 0  16px;
+	}
+		.heading{
+		text-align:center;
+	}
+		.about-content {
+			flex-direction: column;
+		}
+		.about-portrait {
+			width: 100%;
+			max-width: 380px;
+			height: 380px;
+		}
+		.hobby-card{
+			justify-content: center;
+		}
+		.hobby-card {
+			width: 100%;
+		}
+		.about-text p {
+			text-align: center;
+		}
+	}
+</style>

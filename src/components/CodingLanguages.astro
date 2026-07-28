@@ -1,0 +1,50 @@
+---
+const languages = ['/images/html.png', '/images/css.png', '/images/js.png', '/images/java.png'];
+---
+
+<section class="lang-section">
+		<h2 class="heading">Coding Languages</h2>
+		<div class="lang-row">
+			{languages.map((l) => <div class="lang-icon"><img src={l} alt="Language" /></div>)}
+		</div>
+</section>
+
+<style>
+	.lang-section {
+		padding:60px;
+		display: flex;
+		flex-direction: column;
+		gap: 40px;
+		align-items: center;
+	}
+
+	.lang-row {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 40px;
+		flex-wrap: wrap;
+	}
+
+	.lang-icon {
+		width: 80px;
+		height: 80px;
+		border-radius: 8px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-size: 11px;
+		font-weight: 600;
+		text-align: center;
+	}
+
+	@media (max-width: 900px) {
+		.lang-section {
+		padding: 0 16px;
+		}
+		.lang-icon{
+			width:40px;
+			height:40px;
+		}
+	}
+</style>
