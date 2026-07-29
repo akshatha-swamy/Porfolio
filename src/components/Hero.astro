@@ -12,7 +12,7 @@
       </div>
       <div class="doodle doodle--folder flex justify-center" aria-hidden="true">
 		<img
-			class="md:w-1/4"
+			class="md:w-1/2 rotate-[-21deg]"
 			src="/images/file_default.png"
 			alt="File"
 			onmouseenter="this.src='/images/file_hover.png'"
@@ -22,7 +22,7 @@
       </div>
       <div class="doodle doodle--paint flex justify-end" aria-hidden="true">
 		<img
-		class="md:w-3/4"
+		class="md:w-1/2"
 			src="/images/paint_default.png"
 			alt="Paint"
 			onmouseenter="this.src='/images/paint_hover.png'"
@@ -31,10 +31,10 @@
     
       </div>
     </div>
-    <div class="flex flex-col justify-between doodle-box">
-      <div class="doodle doodle--plant flex justify-center" aria-hidden="true">
+    <div class="flex flex-col justify-between doodle-box w-full">
+      <div class="doodle doodle--plant flex justify-center items-center" aria-hidden="true">
 		<img
-			class="w-3/4"
+			class="w-1/4 md:w-1/2"
 			src="/images/plant_default.png"
 			alt="Plant"
 			onmouseenter="this.src='/images/plant_hover.png'"
@@ -45,17 +45,22 @@
         <p class="name">AKSHATHA</p>
         <p class="role">UI UX Designer | Software Engineer</p>
       </div>
-      <div class="doodle doodle--notebook flex justify-center" aria-hidden="true">
-		<img
-			class="w-1/2"
+       
+
+       <div class="doodle doodle--notebook flex justify-center" aria-hidden="true">
+		  <img
+			class="w-1/4 md:w-1/2"
 			src="/images/notebook_default.png"
 			alt="notebook"
 			onmouseenter="this.src='/images/notebook_hover.png'"
 			onmouseleave="this.src='/images/notebook_default.png'"
 			/>
       </div>
+     
+    
     </div>
     <div class="flex md:flex-col justify-between doodle-box">
+      
       <div class="doodle doodle--sticky flex justify-start" aria-hidden="true">
 		<img
 			class="md:w-1/2"
@@ -66,15 +71,18 @@
 			/>
 
       </div>
+      
       <div class="doodle doodle--figma flex justify-center" aria-hidden="true">
 		<img
-			class="md:w-1/4 rotate-[-21deg]"
+			class="md:w-1/2 rotate-[-21deg]"
 			src="/images/figma_default.png"
 			alt="figma"
 			onmouseenter="this.src='/images/figma_hover.png'"
 			onmouseleave="this.src='/images/figma_default.png'"
 			/>
       </div>
+     
+    
       <div class="doodle doodle--sticker" aria-hidden="true">
 		<img
 			class="md:w-1/2 rotate-4"
@@ -97,9 +105,6 @@
 	background-image: url("/images/baanner.png");
   }
 
-  .doodle-box{
-	width:367px;
-  }
 
   .doodles {
     display: flex;
@@ -140,7 +145,7 @@
       padding: 120px 0 60px;
     }
     .doodles {
-	flex-direction: column;
+	  flex-direction: column;
       height: auto;
       padding: 0 16px;
       gap: auto;
