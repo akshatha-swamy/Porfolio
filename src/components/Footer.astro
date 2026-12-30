@@ -1,139 +1,147 @@
+---
+const socials = [
+	{ name: 'Email', icon: '/images/mail.png', href: 'mailto:akshathaswamy3@gmail.com' },
+	{ name: 'LinkedIn', icon: '/images/linkedin.png', href: 'https://www.linkedin.com/in/akshatha-swamy-880210230/' },
+	{ name: 'Instagram', icon: '/images/instagram.png', href: 'https://www.instagram.com/_akshatha_swamy/?hl=en' }
+];
+---
+
 <footer class="footer" id="contact">
-	<div class="giant-name"><img src="/images/footer_akshatha.png" alt="footer name" /></div>
-	<div class="container footer-bottom">
-		<div class="footer-left">
-			<p class="collab">Let's Collaborate !!</p>
-			<p class="thanks">Thanks for scrolling this far. <img src="/images/heart.png" alt="heart" /></p>
+	<img class="giant-name" src="/images/footer_akshatha.webp" loading="lazy" alt="Akshatha" width="902" height="326" />
+	<div class="bottom">
+		<div class="message">
+			<p class="collab">Let’s Collaborate !!</p>
+			<p class="thanks">
+				Thanks for scrolling this far.
+				<img src="/images/heart.webp" loading="lazy" alt="" width="47" height="36" />
+			</p>
 		</div>
-		<div class="footer-right">
-			<p class="reach-out">Reach Out</p>
-			<div class="socials">
-				<a href="mailto:akshathaswamy3@gmail.com" aria-label="Email"><img src="/images/mail.png" alt="mail" /></a>
-				<a href="https://www.linkedin.com/in/akshatha-swamy-880210230/" aria-label="LinkedIn" target="_blank" rel="noopener"><img src="/images/linkedin.png" alt="LinkedIn" /></a>
-				<a href="https://www.instagram.com/_akshatha_swamy/?hl=en" aria-label="Instagram" target="_blank" rel="noopener"><img src="/images/instagram.png" alt="Instagram" /></a>
-			</div>
+		<div class="reach-out">
+			<p>Reach Out</p>
+			<ul>
+				{
+					socials.map(({ name, icon, href }) => (
+						<li>
+							<a
+								href={href}
+								aria-label={name}
+								target={href.startsWith('http') ? '_blank' : undefined}
+								rel={href.startsWith('http') ? 'noopener' : undefined}
+							>
+								<img src={icon} loading="lazy" alt="" width="24" height="24" />
+							</a>
+						</li>
+					))
+				}
+			</ul>
 		</div>
 	</div>
 </footer>
 
 <style>
 	.footer {
-		background: black;
-		color: white;
-		padding: 40px 60px;
-		position: relative;
-		overflow: hidden;
-		min-height: 442px;
 		display: flex;
 		flex-direction: column;
-		justify-content: center;
 		align-items: center;
-		gap: 24px;
+		padding: 0 var(--gutter);
+		background: var(--color-ink);
+		color: var(--color-inverse);
+		font-size: var(--text-label);
 	}
 
 	.giant-name {
-		width:80%;
+		width: 100%;
+		max-width: var(--content-max);
+		height: auto;
 	}
 
-	.footer-bottom {
+	.bottom {
 		display: flex;
-		align-items: center;
+		align-items: flex-end;
 		justify-content: space-between;
-		padding: 20px 0;
-		flex-wrap: wrap;
-		gap: 24px;
+		width: 100%;
+		max-width: var(--content-max);
+		padding: 20px 0 60px;
 	}
 
-	.footer-left {
+	.message {
 		display: flex;
 		flex-direction: column;
 		gap: 10px;
 	}
 
 	.collab {
-		font-family: 'Otomanopee One', cursive;
-		font-size: 20px;
+		font-family: var(--font-display);
 	}
 
 	.thanks {
-		font-size: 20px;
 		display: flex;
 		align-items: center;
-	}
-	.thanks img {
-		width: 40px;
-		margin-left: 8px;
+		gap: 10px;
 	}
 
-	.footer-right {
+	.reach-out p {
+		font-size: var(--text-ui);
+	}
+
+	.reach-out {
 		display: flex;
 		align-items: center;
 		gap: 40px;
 	}
 
-	.reach-out {
-		font-size: 20px;
-	}
-
-	.socials {
+	ul {
 		display: flex;
 		align-items: center;
-		gap: 26px;
+		gap: 20px;
 	}
 
-	.socials a {
-		color: white;
-		font-size: 22px;
-		text-decoration: none;
-		padding:5px;
-		border-radius: 50%;
+	a {
+		display: block;
+		border-radius: 8px;
+		transition: scale var(--spring);
 	}
 
-	.socials a:hover {
-		background: var(--text-main);
+	@media (hover: hover) {
+		a:hover {
+			scale: 1.3;
+		}
 	}
 
-	.socials a img{
-		width: 32px;
-		height: 32px;
+	a:focus-visible {
+		outline-color: var(--color-inverse);
 	}
 
-	@media (max-width: 900px) {
+	@media (max-width: 1199.98px) {
 		.footer {
-			padding: 40px 24px;
+			padding: 0 60px;
+			font-size: var(--text-ui);
 		}
-		.footer-bottom {
-			flex-direction: column;
-			align-items: flex-start;
+	}
+
+	@media (max-width: 809.98px) {
+		.footer {
+			padding: 0 var(--gutter);
 		}
 
-		.socials a img{
-			width: 20px;
-			height: 20px;
-		}
-		.reach-out {
-			font-size: 16px;
-		}
-		.thanks {
-			font-size: 16px;
-		}
-		.giant-name {
-		width:100%;
-		}
-		.footer-bottom{
+		.bottom {
 			flex-direction: column;
 			align-items: center;
-			justify-content: center;
-		}
-		.collab{
-			text-align:center;
-		}
-		.socials {
-		gap: 10px;
-		}
-		.footer-right {
-			gap:20px;
+			gap: 10px;
 		}
 
+		.message {
+			align-items: center;
+		}
+
+		.thanks,
+		.reach-out p {
+			font-size: 12px;
+		}
+
+		.thanks img {
+			width: 31px;
+			height: 24px;
+		}
 	}
 </style>

@@ -1,140 +1,51 @@
 ---
-const certs = [
+import CertificateCard, { type Certificate } from './ui/CertificateCard.astro';
+import Section from './ui/Section.astro';
+
+const certificates: Certificate[] = [
 	{
-		name: 'Google  UX Design Certificate',
-		image: '/images/google_cer.png'
+		id: 'google',
+		name: 'Google UX Design Professional Certificate',
+		issuer: 'Coursera',
+		description:
+			'Completed comprehensive training in user research, wireframing, prototyping, usability testing, and UX design principles.',
+		image: '/images/google_cer.webp'
 	},
 	{
-		name: 'Responsive Web Design',
-		image: '/images/freecodecamp.png'
+		id: 'designboat',
+		name: 'AI-Powered UX/UI Design',
+		issuer: 'Designboat UI/UX School',
+		description: 'Completed an AI-powered UX/UI Design course covering user research, wireframing, prototyping, visual design, and AI-assisted design workflows.',
+		image: '/images/designboat.webp'
+	},
+	{
+		id: 'freecodecamp',
+		name: 'Legacy Responsive Web Design V8',
+		issuer: 'freeCodeCamp',
+		description: 'Completed 300+ hours of hands-on learning in HTML, CSS, responsive layouts, and modern web design principles.',
+		image: '/images/freecodecamp.webp',
+		fit: 'fill'
 	}
 ];
 ---
 
-<section class="cert-section">
-	<h2 class="heading">Certificates</h2>
-	<div class="cert-row">
-		<div class="cert-list">
-			{
-				certs.map((c, i) => (
-					<button
-						class={`cert-item ${i === 0 ? 'active' : ''}`}
-						data-image={c.image}
-					>
-						<span>{c.name}</span>
-						<svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-							<path
-								d="M7 17L17 7M17 7H8M17 7V16"
-								stroke="currentColor"
-								stroke-width="2"
-								stroke-linecap="round"
-								stroke-linejoin="round"
-							/>
-						</svg>
-					</button>
-				))
-			}
-		</div>
-		<div class="cert-image" aria-hidden="true">
-			<img src={certs[0].image} alt="certificate preview" />
-		</div>
-	</div>
-</section>
+<Section title="Certificates">
+	<ul class="certificates">
+		{certificates.map((certificate) => <CertificateCard {...certificate} />)}
+	</ul>
+</Section>
 
 <style>
-	.cert-section {
-		padding: 60px;
+	.certificates {
 		display: flex;
-		flex-direction: column;
-		gap: 60px;
-		align-items: center;
-	}
-
-	.cert-row {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 40px;
-		max-width: 962px;
-		width: 100%;
-		flex-wrap: wrap;
-	}
-
-	.cert-list {
-		flex: 1;
-		min-width: 280px;
-		display: flex;
-		flex-direction: column;
+		align-items: flex-start;
 		gap: 20px;
+		margin-top: 20px;
 	}
 
-	.cert-item {
-		border: none;
-		border-radius: 16px;
-		padding: 10px 20px;
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		font-family: 'Poppins', sans-serif;
-		font-weight: 500;
-		font-size: 20px;
-		color: var(--text-black);
-		cursor: pointer;
-		text-align: left;
-		transition: background 0.2s;
-	}
-
-	.cert-item.active {
-		background: var(--card-bg-2);
-	}
-
-	.cert-image {
-		flex: 1;
-		min-width: 280px;
-		height: 358px;
-		border-radius: 16px;
-		overflow: hidden;
-	}
-
-	.cert-image img {
-		width: 100%;
-		height: 100%;
-		object-fit: contain;
-		display: block;
-	}
-
-	@media (max-width: 900px) {
-		.cert-section {
-			padding: 16px;
-			gap:40px;
-		}
-		.cert-item {
-			font-size: 16px;
-			font-weight: 400;
+	@media (max-width: 809.98px) {
+		.certificates {
+			flex-direction: column;
 		}
 	}
 </style>
-
-<script>
-	function initCerts() {
-		const buttons = document.querySelectorAll<HTMLButtonElement>('.cert-item');
-		const previewImg = document.querySelector<HTMLImageElement>('.cert-image img');
-
-		if (!previewImg) return;
-
-		buttons.forEach((btn) => {
-			btn.addEventListener('click', () => {
-				buttons.forEach((b) => b.classList.remove('active'));
-				btn.classList.add('active');
-
-				const newSrc = btn.dataset.image;
-				if (newSrc) {
-					previewImg.src = newSrc;
-				}
-			});
-		});
-	}
-
-	document.addEventListener('astro:page-load', initCerts);
-	document.addEventListener('DOMContentLoaded', initCerts);
-</script>

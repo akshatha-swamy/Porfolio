@@ -1,0 +1,51 @@
+---
+/** Navigation link whose label rolls up to a black copy on hover. */
+interface Props {
+	href: string;
+	label: string;
+}
+const { href, label } = Astro.props;
+---
+
+<a href={href}>
+	<span class="roll">
+		<span>{label}</span>
+		<span class="copy" aria-hidden="true">{label}</span>
+	</span>
+</a>
+
+<style>
+	a {
+		display: block;
+		height: 19px;
+		overflow: clip;
+		color: var(--nav-accent, var(--color-accent));
+		font-weight: 500;
+		line-height: 19px;
+	}
+
+	a:focus-visible {
+		overflow: visible;
+	}
+
+	a:focus-visible .copy {
+		display: none;
+	}
+
+	.roll {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		transition: translate var(--spring);
+	}
+
+	.copy {
+		color: var(--color-ink);
+	}
+
+	@media (hover: hover) {
+		a:hover .roll {
+			translate: 0 -25px;
+		}
+	}
+</style>

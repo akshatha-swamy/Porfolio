@@ -1,0 +1,31 @@
+---
+/** Row of logos, used by the toolbox and the coding languages. */
+export interface Icon {
+	name: string;
+	src: string;
+}
+interface Props {
+	icons: Icon[];
+}
+const { icons } = Astro.props;
+---
+
+<ul class="icon-row">
+	{icons.map((icon) => <li><img fetchpriority="low" src={icon.src} alt={icon.name} /></li>)}
+</ul>
+
+<style>
+	.icon-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: var(--icon-gap);
+	}
+
+	img {
+		width: var(--icon-size);
+		height: var(--icon-size);
+		object-fit: contain;
+	}
+</style>

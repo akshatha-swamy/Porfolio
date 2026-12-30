@@ -1,0 +1,41 @@
+---
+interface Props {
+	name: string;
+	image: string;
+}
+const { name, image } = Astro.props;
+---
+
+<li class="hobby-card">
+	<img loading="lazy" src={image} alt="" width="67" height="67" />
+	<span>{name}</span>
+</li>
+
+<style>
+	.hobby-card {
+		display: flex;
+		align-items: center;
+		gap: 20px;
+		padding: 10px 20px;
+		border-radius: var(--radius-tile);
+		background: var(--color-surface-alt);
+		color: var(--color-ink);
+		font-family: var(--font-display);
+		font-size: var(--text-label);
+	}
+
+	img {
+		width: 67px;
+		height: 67px;
+		border-radius: 50%;
+		object-fit: cover;
+	}
+
+	@media (max-width: 809.98px) {
+		.hobby-card {
+			flex-direction: column;
+			padding: 10px;
+			font-size: var(--text-ui);
+		}
+	}
+</style>

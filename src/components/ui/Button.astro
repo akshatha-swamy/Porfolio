@@ -1,0 +1,75 @@
+---
+/** Primary button on a black base. The face slides across the base on hover and sits flat when pressed. */
+interface Props {
+	href?: string;
+	label?: string;
+}
+const { href, label } = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag class="button" href={href} type={href ? undefined : 'button'} aria-label={label} data-cursor="click" data-astro-prefetch={href ? true : undefined}>
+	<span class="face">
+		<slot />
+		<img src="/images/arrow.svg" alt="" width="24" height="24" draggable="false" />
+	</span>
+</Tag>
+
+<style>
+	.button {
+		display: block;
+		width: 200px;
+		height: 60px;
+		/* Leaves room for the face, which slides 5px each way. */
+		margin: 0 0 15px 10px;
+		border-radius: var(--radius-button);
+		background: var(--color-ink);
+	}
+
+	.face {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		height: 100%;
+		padding: 10px 20px;
+		border-radius: inherit;
+		background: var(--color-accent);
+		color: var(--color-inverse);
+		font-size: var(--text-control);
+		font-weight: 500;
+		translate: -5px 5px;
+		transition: translate var(--spring);
+	}
+
+	@media (hover: hover) {
+		.button:hover .face {
+			translate: 5px -5px;
+		}
+	}
+
+	.button:active .face {
+		translate: 0 0;
+	}
+
+	/* The Figma icon points up; the design turns it to face right. */
+	img {
+		rotate: 90deg;
+	}
+
+	@media (max-width: 1199.98px) {
+		.button {
+			width: 150px;
+			height: 40px;
+			margin-bottom: 10px;
+		}
+
+		.face {
+			font-size: var(--text-ui);
+		}
+
+		img {
+			width: 16px;
+			height: 16px;
+		}
+	}
+</style>

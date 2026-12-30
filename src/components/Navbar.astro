@@ -1,82 +1,337 @@
-<nav class="navbar">
-	<p class="logo">aK</p>
-	<div class="nav-links">
-		<a href="#about">About</a>
-		<a href="#works">Works</a>
-		<a href="#contact">Contact</a>
-		<a href="/akshatha_s_resume.pdf" class="resume-btn">Resume</a>
+---
+import NavLink from './ui/NavLink.astro';
+
+interface Props {
+	/** Link color for project pages, which also get a lighter bar so the logo shows on dark images. */
+	accent?: string;
+}
+const { accent } = Astro.props;
+
+const links = [
+	{ label: 'Home', href: '/#top' },
+	{ label: 'Works', href: '/#works' },
+	{ label: 'About', href: '/#about' },
+	{ label: 'Contact', href: '/#contact' }
+];
+---
+
+<nav class="navbar" aria-label="Main" style={accent && `--nav-accent: ${accent}; --color-glass: rgb(255 255 255 / 0.3)`}>
+	<div class="bar">
+		<a class="logo" href="/#top" aria-label="Akshatha, back to top">aK</a>
+		<button class="toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+			<span></span><span></span><span></span>
+		</button>
+	</div>
+	<div class="nav-links" id="nav-links">
+		{links.map((link) => <NavLink {...link} />)}
+		<a class="resume" href="/akshatha_s_resume.pdf"><span>Resume</span></a>
 	</div>
 </nav>
 
+<!-- Edge refraction for the glass. The script below draws the map and sets the sizes. -->
+<svg class="glass-defs" width="0" height="0" aria-hidden="true">
+	<filter id="nav-glass" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+		<feImage result="map" x="0" y="0" preserveAspectRatio="none" />
+		<feGaussianBlur in="SourceGraphic" stdDeviation="2" result="frost" />
+		<!-- Red, green and blue bend by slightly different amounts (dispersion). -->
+		<feDisplacementMap in="frost" in2="map" xChannelSelector="R" yChannelSelector="G" result="r" />
+		<feColorMatrix in="r" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red" />
+		<feDisplacementMap in="frost" in2="map" xChannelSelector="R" yChannelSelector="G" result="g" />
+		<feColorMatrix in="g" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="green" />
+		<feDisplacementMap in="frost" in2="map" xChannelSelector="R" yChannelSelector="G" result="b" />
+		<feColorMatrix in="b" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="blue" />
+		<feBlend in="red" in2="green" mode="screen" result="rg" />
+		<feBlend in="rg" in2="blue" mode="screen" />
+	</filter>
+</svg>
+
 <style>
 	.navbar {
-	position: fixed;
-	top: 24px;
-	left: 30%;
-	right: 25%;
-	background: rgba(255, 255, 255, 0.55);
-	backdrop-filter: blur(20px) saturate(180%);
-	-webkit-backdrop-filter: blur(20px) saturate(180%);
-	border-radius: 62px;
-	border: 1px solid rgba(255, 255, 255, 0.3);
-	box-shadow:
-		0 8px 32px rgba(0, 0, 0, 0.12),
-		inset 0 1px 0 rgba(255, 255, 255, 0.4),
-		inset 0 -1px 0 rgba(255, 255, 255, 0.1);
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	padding: 10px 20px;
-	height: 64px;
-	z-index: 100;
-}
+		position: fixed;
+		top: 40px;
+		left: 50%;
+		z-index: 100;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		width: min(594px, 100% - 32px);
+		height: 64px;
+		padding: 10px 20px;
+		border-radius: var(--radius-pill);
+		background: var(--color-glass);
+		/* Figma Glass effect: frost 4, depth 20, light -45deg at 80%. */
+		-webkit-backdrop-filter: blur(4px);
+		backdrop-filter: blur(4px);
+		box-shadow:
+			inset 1px 1px 0 rgb(255 255 255 / 0.8),
+			inset -1px -1px 0 rgb(255 255 255 / 0.8),
+			inset 6px 6px 14px rgb(0 0 0 / 0.04),
+			inset -6px -6px 14px rgb(255 255 255 / 0.35);
+		transform: translateX(-50%);
+		transition:
+			opacity var(--spring),
+			translate var(--spring),
+			scale var(--spring),
+			height var(--spring),
+			border-radius var(--spring);
+	}
+
+	/* Leaves upwards when scrolling down, returns when scrolling up. */
+	.navbar.away {
+		opacity: 0;
+		translate: 0 -150px;
+		scale: 1.5;
+		pointer-events: none;
+	}
+
+	.bar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.toggle {
+		display: none;
+	}
+
+	.navbar.refracts {
+		backdrop-filter: url('#nav-glass');
+	}
+
+	.glass-defs {
+		position: absolute;
+	}
 
 	.logo {
-		font-family: 'Plaster', cursive;
-		font-size: 32px;
-		color: var(--text-black);
+		color: var(--color-ink);
+		font-family: var(--font-logo);
+		font-size: 40px;
+		line-height: 1.2;
 	}
 
 	.nav-links {
 		display: flex;
 		align-items: center;
-		gap: 32px;
+		gap: 30px;
+		font-size: var(--text-ui);
 	}
 
-	.nav-links a {
-		text-decoration: none;
-		color: var(--accent);
-		font-weight: 500;
-		font-size: 16px;
-	}
-
-	.resume-btn {
-		background: black;
-		color: white !important;
-		font-family: 'Passion One', sans-serif;
-		padding: 8px 18px;
+	.resume {
+		position: relative;
+		overflow: clip;
+		padding: 8px 12px;
 		border-radius: 26px;
-		white-space: nowrap;
+		background: var(--color-ink);
+		color: var(--color-inverse);
+		font-family: var(--font-display);
+		line-height: 19px;
 	}
-	.navbar::before {
-	content: '';
-	position: absolute;
-	inset: 0;
-	border-radius: inherit;
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-	pointer-events: none;
-}
 
-	@media (max-width: 900px) {
+	.resume span {
+		position: relative;
+	}
+
+	/* A dot at the centre that grows to fill the button. */
+	.resume::before {
+		content: '';
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		width: 100px;
+		height: 100px;
+		margin: -50px;
+		border-radius: 50%;
+		background: var(--color-accent);
+		scale: 0;
+		transition: scale 1s var(--ease-spring);
+	}
+
+	@media (hover: hover) {
+		.resume:hover::before {
+			scale: 1;
+		}
+	}
+
+	@media (min-width: 810px) and (max-width: 1199.98px) {
 		.navbar {
-			left: 16px;
-			right: 16px;
+			width: 561px;
+			height: 50px;
 		}
+
+		.logo {
+			font-size: 32px;
+		}
+	}
+
+	@media (max-width: 809.98px) {
+		.navbar {
+			flex-direction: column;
+			justify-content: flex-start;
+			gap: 40px;
+			overflow: clip;
+		}
+
+		.bar {
+			flex: none;
+			width: 100%;
+			height: 44px;
+		}
+
+		.toggle {
+			position: relative;
+			display: block;
+			width: 36px;
+			height: 36px;
+		}
+
+		.toggle span {
+			position: absolute;
+			left: 10px;
+			width: 16px;
+			height: 2px;
+			background: var(--color-ink);
+			transition:
+				translate var(--spring),
+				rotate var(--spring),
+				opacity 0.2s;
+		}
+
+		.toggle span:nth-child(1) {
+			translate: 0 -6px;
+		}
+
+		.toggle span:nth-child(3) {
+			translate: 0 6px;
+		}
+
 		.nav-links {
-			gap: 14px;
+			flex-direction: column;
+			visibility: hidden;
+			opacity: 0;
+			transition:
+				opacity var(--spring),
+				visibility 0.4s;
 		}
-		.nav-links a:not(.resume-btn) {
-			display: none;
+
+		.navbar.open {
+			height: min(500px, 100svh - 60px);
+			border-radius: var(--radius-card-lg);
+			background: rgb(255 255 255 / 0.3);
+			overflow-y: auto;
+			-webkit-backdrop-filter: blur(14px);
+			backdrop-filter: blur(14px);
+		}
+
+		.open .nav-links {
+			visibility: visible;
+			opacity: 1;
+		}
+
+		.open .toggle span {
+			translate: 0 0;
+			rotate: 45deg;
+		}
+
+		.open .toggle span:nth-child(2) {
+			opacity: 0;
+		}
+
+		.open .toggle span:nth-child(3) {
+			rotate: -45deg;
 		}
 	}
 </style>
+
+<script>
+	// Values from the Figma Glass effect on the navbar.
+	const DEPTH = 20;
+	const REFRACTION = 0.8;
+	const DISPERSION = 0.5;
+
+	const nav = document.querySelector<HTMLElement>('.navbar')!;
+	const filter = document.querySelector('#nav-glass')!;
+
+	/** Encodes, per pixel, how far the glass edge bends the page behind it. */
+	function drawMap(width: number, height: number) {
+		const canvas = document.createElement('canvas');
+		canvas.width = width;
+		canvas.height = height;
+		const context = canvas.getContext('2d')!;
+		const image = context.createImageData(width, height);
+		const radius = Math.min(width, height) / 2;
+
+		for (let y = 0; y < height; y++) {
+			for (let x = 0; x < width; x++) {
+				// Vector from the pill's centre line to this pixel.
+				const px = x + 0.5;
+				const dx = px - Math.min(Math.max(px, radius), width - radius);
+				const dy = y + 0.5 - height / 2;
+				const length = Math.hypot(dx, dy) || 1;
+				const toEdge = radius - length;
+				const bend = Math.min(Math.max(1 - toEdge / DEPTH, 0), 1) ** 2;
+				const i = (y * width + x) * 4;
+				image.data[i] = 128 - (dx / length) * bend * 127;
+				image.data[i + 1] = 128 - (dy / length) * bend * 127;
+				image.data[i + 2] = 128;
+				image.data[i + 3] = 255;
+			}
+		}
+		context.putImageData(image, 0, 0);
+		return canvas.toDataURL();
+	}
+
+	function updateGlass() {
+		// The open phone menu uses a plain blur instead.
+		if (nav.classList.contains('open')) return;
+		const width = nav.offsetWidth;
+		const height = nav.offsetHeight;
+		const map = filter.querySelector('feImage')!;
+
+		for (const element of [filter, map]) {
+			element.setAttribute('width', String(width));
+			element.setAttribute('height', String(height));
+		}
+		map.setAttribute('href', drawMap(width, height));
+
+		const scale = 2 * DEPTH * REFRACTION;
+		filter.querySelectorAll('feDisplacementMap').forEach((element, channel) => {
+			element.setAttribute('scale', String(scale * (1 + (channel - 1) * DISPERSION * 0.2)));
+		});
+	}
+
+	const toggle = nav.querySelector<HTMLButtonElement>('.toggle')!;
+
+	function setMenu(open: boolean) {
+		nav.classList.toggle('open', open);
+		toggle.setAttribute('aria-expanded', String(open));
+	}
+
+	toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+	nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+	nav.addEventListener('focusin', () => nav.classList.remove('away'));
+	addEventListener('keydown', (event) => {
+		if (event.key === 'Escape' && nav.classList.contains('open')) {
+			setMenu(false);
+			toggle.focus();
+		}
+	});
+
+	let lastScroll = scrollY;
+	addEventListener(
+		'scroll',
+		() => {
+			const moved = scrollY - lastScroll;
+			if (Math.abs(moved) < 4) return;
+			lastScroll = scrollY;
+			nav.classList.toggle('away', moved > 0 && scrollY > 0 && !nav.classList.contains('open'));
+		},
+		{ passive: true }
+	);
+
+	// Only Chromium can run SVG filters on a backdrop. Safari and Firefox keep the frosted version.
+	if ('userAgentData' in navigator) {
+		new ResizeObserver(updateGlass).observe(nav);
+		updateGlass();
+		nav.classList.add('refracts');
+	}
+</script>

@@ -9,7 +9,6 @@ import CodingLanguages from '../components/CodingLanguages.astro';
 import Skills from '../components/Skills.astro';
 import Certificates from '../components/Certificates.astro';
 import Footer from '../components/Footer.astro';
-import '../styles/global.css';
 ---
 
 <Layout title="Akshatha — UI/UX Designer | Software Engineer">
@@ -30,11 +29,7 @@ import '../styles/global.css';
 	main {
 		display: flex;
 		flex-direction: column;
-		gap: 80px;
+		gap: var(--section-gap);
+		padding-bottom: var(--section-gap);
 	}
-	 @media (max-width: 900px) {
-		main {
-			gap: 40px;
-		}
-	 }
 </style>

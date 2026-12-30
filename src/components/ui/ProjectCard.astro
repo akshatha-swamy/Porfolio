@@ -1,0 +1,102 @@
+---
+import Button from './Button.astro';
+import Tag from './Tag.astro';
+
+export interface Project {
+	name: string;
+	tag: string;
+	description: string;
+	image: string;
+	href?: string;
+}
+interface Props extends Project {
+	/** Scale and vertical offset the card reaches once it has scrolled away. */
+	shrink: number;
+	lift: number;
+}
+const { name, tag, description, image, href, shrink, lift } = Astro.props;
+---
+
+<article class="card" data-shrink={shrink} data-lift={lift}>
+	<div class="info">
+		<div class="title-line">
+			<h3>{name}</h3>
+			<Tag>{tag}</Tag>
+		</div>
+		<p>{description}</p>
+		<Button href={href} label={`Explore ${name}`}>Explore</Button>
+	</div>
+	<img class="cover" loading="lazy" src={image} alt={`${name} cover`} width="510" height="449" />
+</article>
+
+<style>
+	.card {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		align-items: center;
+		gap: 20px;
+		min-height: 550px;
+		padding: 40px 60px;
+		border-radius: var(--radius-card);
+		background: var(--color-surface);
+	}
+
+	.info {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+	}
+
+	.title-line {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+	}
+
+	h3 {
+		color: var(--color-ink);
+		font-size: var(--text-title);
+		padding: 4px 0;
+		font-weight: 600;
+	}
+
+	p {
+		margin: 12px 0 42px;
+		font-size: var(--text-body);
+		line-height: var(--text-body--line-height);
+	}
+
+	.cover {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 510 / 449;
+		border-radius: var(--radius-media);
+		object-fit: cover;
+		object-position: top;
+	}
+
+	@media (max-width: 1199.98px) {
+		.card {
+			grid-template-columns: 1fr;
+			gap: 20px;
+			min-height: 0;
+			padding: 20px;
+		}
+
+		.cover {
+			order: -1;
+		}
+
+		.title-line {
+			gap: 8px;
+		}
+
+		h3 {
+			padding: 0;
+		}
+
+		p {
+			margin-bottom: 34px;
+		}
+	}
+</style>
