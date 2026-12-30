@@ -14,10 +14,11 @@ interface Props {
 	background: string;
 	/** Color of the navbar links. */
 	accent: string;
+	lightAccent?: boolean;
 	/** Space between images. */
 	gap?: string;
 }
-const { title, slug, background, accent, gap = '60px' } = Astro.props;
+const { title, slug, background, accent, lightAccent, gap = '60px' } = Astro.props;
 
 const fileWidths = [800, 1200, 1600, 2400, 3200];
 
@@ -32,7 +33,7 @@ const sizes: Record<string, string> = {
 ---
 
 <Layout title={`${title} — Akshatha`}>
-	<Navbar accent={accent} />
+	<Navbar accent={accent} lightAccent={lightAccent} />
 	<main class:list={['work', slug]} style={`--gap: ${gap}; background: ${background};`}>
 		{
 			images[slug].map((image, i) => (
