@@ -4,8 +4,10 @@ import NavLink from './ui/NavLink.astro';
 interface Props {
 	/** Link color for project pages, which also get a lighter bar so the logo shows on dark images. */
 	accent?: string;
+	/** Resume button fills with a light accent, so its text turns black on hover. */
+	lightAccent?: boolean;
 }
-const { accent } = Astro.props;
+const { accent, lightAccent = false } = Astro.props;
 
 const links = [
 	{ label: 'Home', href: '/#top' },
@@ -15,7 +17,7 @@ const links = [
 ];
 ---
 
-<nav class="navbar" aria-label="Main" style={accent && `--nav-accent: ${accent}; --color-glass: rgb(255 255 255 / 0.3)`}>
+<nav class:list={['navbar', { 'light-accent': lightAccent }]} aria-label="Main" style={accent && `--nav-accent: ${accent}; --color-glass: rgb(255 255 255 / 0.3)`}>
 	<div class="bar">
 		<a class="logo" href="/#top" aria-label="Akshatha, back to top">aK</a>
 		<button class="toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
@@ -131,7 +133,7 @@ const links = [
 		position: relative;
 	}
 
-	/* A dot at the centre that grows to fill the button. */
+	/* A dot at the centre that grows to fill the button. It clears at once when the mouse leaves. */
 	.resume::before {
 		content: '';
 		position: absolute;
@@ -141,14 +143,18 @@ const links = [
 		height: 100px;
 		margin: -50px;
 		border-radius: 50%;
-		background: var(--color-accent);
+		background: var(--nav-accent, var(--color-accent));
 		scale: 0;
-		transition: scale 1s var(--ease-spring);
 	}
 
 	@media (hover: hover) {
 		.resume:hover::before {
 			scale: 1;
+			transition: scale 1s var(--ease-spring);
+		}
+
+		.light-accent .resume:hover {
+			color: var(--color-ink);
 		}
 	}
 
