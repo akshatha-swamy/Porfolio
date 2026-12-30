@@ -1,0 +1,202 @@
+---
+export interface Certificate {
+	id: string;
+	name: string;
+	issuer: string;
+	description: string;
+	image: string;
+	/** Figma stretches the freeCodeCamp scan to fill its frame; the others are cropped. */
+	fit?: 'cover' | 'fill';
+}
+type Props = Certificate;
+const { id, name, issuer, description, image, fit = 'cover' } = Astro.props;
+---
+
+<li class="certificate" data-certificate>
+	<img class="preview" loading="lazy" src={image} alt={`${name} certificate, ${issuer}`} style={`object-fit: ${fit};`} />
+	<div class="details" id={`certificate-${id}`}>
+		<div class="details-inner">
+		<div class="title">
+			<h3>{name}</h3>
+			<p class="issuer">{issuer}</p>
+		</div>
+		<p class="description">{description}</p>
+		</div>
+	</div>
+	<button type="button" aria-expanded="false" aria-controls={`certificate-${id}`}>
+		<span class="label"><span data-label>View</span><span class="sr-only">{name}</span></span>
+		<img src="/images/caret.svg" alt="" width="30" height="30" />
+	</button>
+</li>
+
+<style>
+	.certificate {
+		position: relative;
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		align-items: center;
+		width: 0;
+		padding: 20px;
+		border-radius: var(--radius-card-lg);
+		background: var(--color-surface);
+	}
+
+	.preview {
+		width: 100%;
+		aspect-ratio: 409 / 300;
+		border-radius: var(--radius-media);
+	}
+
+	/* Animates between closed (0fr) and the height of the text (1fr). */
+	.details {
+		display: grid;
+		grid-template-rows: 0fr;
+		width: 100%;
+		margin-bottom: 10px;
+		visibility: hidden;
+		transition:
+			grid-template-rows 0.9s var(--ease-spring),
+			visibility 0.9s;
+	}
+
+	.details-inner {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		min-height: 0;
+		padding: 0 10px;
+		overflow: hidden;
+	}
+
+	.certificate:global(.open) .details {
+		grid-template-rows: 1fr;
+		visibility: visible;
+	}
+
+	button img {
+		transition: rotate var(--spring);
+	}
+
+	.certificate:global(.open) button img {
+		rotate: 180deg;
+	}
+
+	.title {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		padding-top: 20px;
+		border-bottom: 2px solid var(--color-bg);
+	}
+
+	h3 {
+		color: var(--color-ink);
+		font-size: var(--text-label);
+		font-weight: 600;
+	}
+
+	.issuer {
+		padding-bottom: 8px;
+		color: var(--color-accent);
+		font-size: var(--text-ui);
+	}
+
+	.description {
+		padding-bottom: 10px;
+		color: var(--color-ink);
+		font-size: var(--text-ui);
+	}
+
+	button {
+		display: flex;
+		align-items: center;
+		height: 30px;
+		border-radius: 8px;
+	}
+
+	/* The whole card is the click target. */
+	button::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: var(--radius-card-lg);
+	}
+
+	/* The label slides out beside the caret on hover, and stays while the card is open. */
+	.label {
+		order: 1;
+		display: grid;
+		max-width: 0;
+		overflow: hidden;
+		color: var(--color-ink);
+		font-size: var(--text-label);
+		font-weight: 500;
+		white-space: nowrap;
+		opacity: 0;
+		transition:
+			max-width var(--spring),
+			margin var(--spring),
+			opacity 0.2s;
+	}
+
+	.certificate:hover .label,
+	.certificate:global(.open) .label,
+	button:focus-visible .label {
+		max-width: 80px;
+		margin: 0 16px 0 14px;
+		opacity: 1;
+	}
+
+	@media (max-width: 1199.98px) {
+		.certificate {
+			padding: 10px;
+			border-radius: 20px;
+		}
+
+		h3 {
+			font-size: var(--text-ui);
+		}
+
+		.issuer,
+		.description {
+			font-size: var(--text-tag);
+		}
+
+		button {
+			height: 20px;
+		}
+
+		/* Small screens show only the caret. */
+		.certificate .label {
+			max-width: 0;
+			margin: 0;
+			opacity: 0;
+		}
+
+		button img {
+			width: 20px;
+			height: 20px;
+		}
+	}
+
+	@media (max-width: 809.98px) {
+		.certificate {
+			flex: none;
+			width: 100%;
+		}
+	}
+</style>
+
+<script>
+	document.querySelectorAll<HTMLElement>('[data-certificate]').forEach((card) => {
+		const button = card.querySelector('button')!;
+		const label = card.querySelector('[data-label]')!;
+
+		button.addEventListener('click', () => {
+			const open = card.classList.toggle('open');
+			button.setAttribute('aria-expanded', String(open));
+			label.textContent = open ? 'Close' : 'View';
+		});
+	});
+</script>

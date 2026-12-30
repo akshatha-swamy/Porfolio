@@ -1,0 +1,35 @@
+---
+import WorkPage from '../components/WorkPage.astro';
+---
+
+<WorkPage
+	title="Metelo iOS Presentation"
+	slug="ios-presentation"
+	background="#ffffff"
+	accent="rgb(155 179 114)"
+>
+	<iframe
+		class="prototype"
+		title="Interactive Metelo iOS prototype in Figma"
+		src="https://embed.figma.com/proto/klLZ9eyTGnRCpCISuxNamS/wireframes?node-id=872-8837&viewport=971%2C-1407%2C0.16&scaling=scale-down&content-scaling=fixed&starting-point-node-id=872%3A8856&page-id=397%3A1251&embed-host=share"
+		loading="lazy"
+		allowfullscreen></iframe>
+</WorkPage>
+
+<style>
+	.prototype {
+		display: block;
+		width: 100%;
+		height: 800px;
+		margin-bottom: calc(-1 * var(--gap));
+		border: 1px solid rgb(0 0 0 / 0.1);
+	}
+
+	@media (max-width: 809.98px) {
+		.prototype {
+			width: min(360px, 100%);
+			height: 874px;
+			margin: -30px auto calc(-1 * var(--gap));
+		}
+	}
+</style>

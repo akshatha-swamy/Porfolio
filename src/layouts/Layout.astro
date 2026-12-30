@@ -1,4 +1,5 @@
 ---
+import { Font } from 'astro:assets';
 import '../styles/global.css';
 interface Props {
 	title: string;
@@ -14,14 +15,19 @@ const { title } = Astro.props;
 		<link rel="icon" type="image/svg+xml" href="/images/logo.png" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			href="https://fonts.googleapis.com/css2?family=Otomanopee+One&family=Passion+One:wght@400;700&family=Plaster&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap"
-			rel="stylesheet"
-		/>
+		<script is:inline>
+			if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+				document.documentElement.classList.add('motion');
+			}
+		</script>
+		<Font cssVariable="--font-poppins" preload={[{ weight: 400 }, { weight: 500 }]} />
+		<Font cssVariable="--font-otomanopee" preload />
+		<Font cssVariable="--font-plaster" preload />
 	</head>
 	<body>
 		<slot />
+		<script>
+			import '../scripts/motion';
+		</script>
 	</body>
 </html>

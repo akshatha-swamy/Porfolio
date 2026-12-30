@@ -1,0 +1,382 @@
+{
+	"ux-case-study": [
+		{
+			"id": "01",
+			"alt": "UX case study: Metelo, Invest Beyond Gold",
+			"width": "full",
+			"strips": [
+				[4800, 2160],
+				[4800, 2160]
+			]
+		},
+		{
+			"id": "02",
+			"alt": "Problem and solution",
+			"width": "default",
+			"strips": [
+				[4800, 2208],
+				[4800, 2204]
+			]
+		},
+		{
+			"id": "03",
+			"alt": "Design process: empathize, define, ideate, prototype, test",
+			"width": "default",
+			"strips": [
+				[4800, 3796]
+			]
+		},
+		{
+			"id": "04",
+			"alt": "Design strategy",
+			"width": "default",
+			"strips": [
+				[4800, 3240]
+			]
+		},
+		{
+			"id": "05",
+			"alt": "Competitive analysis of Metelo and four other apps",
+			"width": "default",
+			"strips": [
+				[4800, 2628],
+				[4800, 2624]
+			]
+		},
+		{
+			"id": "06",
+			"alt": "User research: quantitative and qualitative findings",
+			"width": "default",
+			"strips": [
+				[4800, 2916],
+				[4800, 2916],
+				[4800, 2916],
+				[4800, 2916],
+				[4800, 2896]
+			]
+		},
+		{
+			"id": "07",
+			"alt": "User persona: Arjun, a 28 year old software engineer",
+			"width": "default",
+			"strips": [
+				[4800, 3456],
+				[4800, 3456]
+			]
+		},
+		{
+			"id": "08",
+			"alt": "Empathy map: think, feel, do, say",
+			"width": "default",
+			"strips": [
+				[4800, 2184],
+				[4800, 2164]
+			]
+		},
+		{
+			"id": "09",
+			"alt": "User journey, from hearing about Metelo to viewing the portfolio",
+			"width": "default",
+			"strips": [
+				[4800, 2808],
+				[4800, 2808],
+				[4800, 2808],
+				[4800, 2788]
+			]
+		},
+		{
+			"id": "10",
+			"alt": "Task flow",
+			"width": "default",
+			"strips": [
+				[4800, 2580],
+				[4800, 2580],
+				[4800, 2580],
+				[4800, 2572]
+			]
+		},
+		{
+			"id": "11",
+			"alt": "User journey flowchart",
+			"width": "default",
+			"strips": [
+				[4800, 2628],
+				[4800, 2628],
+				[4800, 2613]
+			]
+		},
+		{
+			"id": "12",
+			"alt": "Card sorting",
+			"width": "default",
+			"strips": [
+				[4800, 3156],
+				[4800, 3152]
+			]
+		},
+		{
+			"id": "13",
+			"alt": "Information architecture",
+			"width": "default",
+			"strips": [
+				[4800, 2748],
+				[4800, 2748],
+				[4800, 2748],
+				[4800, 2737]
+			]
+		},
+		{
+			"id": "14",
+			"alt": "Sketch wireframes",
+			"width": "default",
+			"strips": [
+				[4800, 2352],
+				[4800, 2337]
+			]
+		},
+		{
+			"id": "15",
+			"alt": "Digital wireframes",
+			"width": "default",
+			"strips": [
+				[4800, 3324],
+				[4800, 3324],
+				[4800, 3324]
+			]
+		},
+		{
+			"id": "16",
+			"alt": "Usability testing results for onboarding, creating a SIP and selling metal",
+			"width": "default",
+			"strips": [
+				[4800, 2412],
+				[4800, 2412]
+			]
+		}
+	],
+	"ios-presentation": [
+		{
+			"id": "01",
+			"alt": "Metelo iOS app presentation",
+			"width": "full",
+			"strips": [
+				[4800, 2364],
+				[4800, 2360]
+			]
+		},
+		{
+			"id": "02",
+			"alt": "Typography and colors",
+			"width": "default",
+			"strips": [
+				[4800, 4072]
+			]
+		},
+		{
+			"id": "03",
+			"alt": "Splash screen",
+			"width": "default",
+			"strips": [
+				[4800, 3008]
+			]
+		},
+		{
+			"id": "04",
+			"alt": "Walkthrough screens",
+			"width": "default",
+			"strips": [
+				[4800, 2172],
+				[4800, 2172]
+			]
+		},
+		{
+			"id": "05",
+			"alt": "Onboarding screens",
+			"width": "default",
+			"strips": [
+				[4800, 2820],
+				[4800, 2820],
+				[4800, 2820],
+				[4800, 2820],
+				[4800, 2820],
+				[4800, 2820],
+				[4800, 2820],
+				[4800, 2820],
+				[4800, 2820],
+				[4800, 2717]
+			]
+		},
+		{
+			"id": "06",
+			"alt": "Tab bar screens",
+			"width": "default",
+			"strips": [
+				[4800, 2568],
+				[4800, 2568],
+				[4800, 2568],
+				[4800, 2532]
+			]
+		},
+		{
+			"id": "07",
+			"alt": "Mixed SIP screen flow",
+			"width": "default",
+			"strips": [
+				[4800, 3072],
+				[4800, 3072],
+				[4800, 3072],
+				[4800, 3072],
+				[4800, 3072],
+				[4800, 3072],
+				[4800, 3004]
+			]
+		},
+		{
+			"id": "08",
+			"alt": "Sell metal screen flow",
+			"width": "default",
+			"strips": [
+				[4800, 2904],
+				[4800, 2904],
+				[4800, 2904],
+				[4800, 2904],
+				[4800, 2896]
+			]
+		},
+		{
+			"id": "09",
+			"alt": "Meto AI, the in-app assistant",
+			"width": "default",
+			"strips": [
+				[4800, 2544],
+				[4800, 2536]
+			]
+		},
+		{
+			"id": "10",
+			"alt": "Other screens",
+			"width": "default",
+			"strips": [
+				[4800, 2784],
+				[4800, 2784],
+				[4800, 2752]
+			]
+		},
+		{
+			"id": "11",
+			"alt": "Prototype",
+			"width": "default",
+			"strips": [
+				[4800, 432]
+			]
+		}
+	],
+	"android-presentation": [
+		{
+			"id": "01",
+			"alt": "Metelo Android app presentation",
+			"width": "full",
+			"strips": [
+				[4800, 2160],
+				[4800, 2160]
+			]
+		},
+		{
+			"id": "02",
+			"alt": "Typography and colors",
+			"width": "narrow",
+			"strips": [
+				[4368, 2352],
+				[4368, 2344]
+			]
+		},
+		{
+			"id": "03",
+			"alt": "Component library",
+			"width": "narrow",
+			"strips": [
+				[4320, 3508]
+			]
+		},
+		{
+			"id": "04",
+			"alt": "Splash screen",
+			"width": "narrow",
+			"strips": [
+				[4320, 2572]
+			]
+		},
+		{
+			"id": "05",
+			"alt": "Walkthrough screens",
+			"width": "narrow",
+			"strips": [
+				[4320, 2852]
+			]
+		},
+		{
+			"id": "06",
+			"alt": "Onboarding screens",
+			"width": "narrow",
+			"strips": [
+				[4320, 2688],
+				[4320, 2688],
+				[4320, 2673]
+			]
+		},
+		{
+			"id": "07",
+			"alt": "KYC screens",
+			"width": "narrow",
+			"strips": [
+				[4320, 3516],
+				[4320, 3493]
+			]
+		},
+		{
+			"id": "08",
+			"alt": "Home screen",
+			"width": "band",
+			"strips": [
+				[4800, 2988],
+				[4800, 2976]
+			]
+		},
+		{
+			"id": "09",
+			"alt": "Tab bar screens",
+			"width": "wide",
+			"strips": [
+				[4320, 3333]
+			]
+		},
+		{
+			"id": "10",
+			"alt": "Create mixed SIP screen flow",
+			"width": "wide",
+			"strips": [
+				[4320, 2808],
+				[4320, 2808],
+				[4320, 2807]
+			]
+		},
+		{
+			"id": "11",
+			"alt": "Sell metal screen flow",
+			"width": "wide",
+			"strips": [
+				[4320, 2436],
+				[4320, 2436],
+				[4320, 2403]
+			]
+		},
+		{
+			"id": "12",
+			"alt": "Meto AI, the in-app assistant",
+			"width": "wide",
+			"strips": [
+				[4320, 3075]
+			]
+		}
+	]
+}

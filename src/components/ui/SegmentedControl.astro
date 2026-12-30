@@ -1,0 +1,112 @@
+---
+/** Pill switcher. Each segment shows the matching icon row. */
+import IconRow, { type Icon } from './IconRow.astro';
+
+interface Props {
+	label: string;
+	segments: { name: string; icons: Icon[] }[];
+}
+const { label, segments } = Astro.props;
+---
+
+<div class="segmented" data-segmented style={`--count: ${segments.length};`}>
+	<div class="control" role="group" aria-label={label} data-cursor="blend">
+		<span class="indicator" aria-hidden="true"></span>
+		{
+			segments.map((segment, i) => (
+				<button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>
+					{segment.name}
+				</button>
+			))
+		}
+	</div>
+	{
+		segments.map((segment, i) => (
+			<div data-panel hidden={i !== 0}>
+				<IconRow icons={segment.icons} />
+			</div>
+		))
+	}
+</div>
+
+<style>
+	.segmented {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 60px;
+		width: 100%;
+	}
+
+	.control {
+		position: relative;
+		display: flex;
+		width: 100%;
+		padding: 10px;
+		border-radius: 38px;
+		background: var(--color-bg);
+	}
+
+	/* Slides under the selected segment. */
+	.indicator {
+		position: absolute;
+		top: 10px;
+		bottom: 10px;
+		left: 10px;
+		width: calc((100% - 20px) / var(--count));
+		border-radius: 32px;
+		background: var(--color-accent);
+		translate: calc(var(--selected, 0) * 100%);
+		transition: translate var(--spring);
+	}
+
+	button {
+		position: relative;
+		flex: 1 1 0;
+		padding: 10px 0;
+		border-radius: 32px;
+		color: var(--color-body);
+		font-size: var(--text-control);
+		transition: color var(--spring);
+	}
+
+	button[aria-pressed='true'] {
+		color: var(--color-surface-alt);
+	}
+
+	@media (max-width: 809.98px) {
+		.segmented {
+			gap: 20px;
+		}
+
+		.control {
+			padding: 5px;
+		}
+
+		.indicator {
+			top: 5px;
+			bottom: 5px;
+			left: 5px;
+			width: calc((100% - 10px) / var(--count));
+		}
+
+		button {
+			padding: 5px 0;
+		}
+	}
+</style>
+
+<script>
+	document.querySelectorAll<HTMLElement>('[data-segmented]').forEach((root) => {
+		const buttons = root.querySelectorAll('button');
+		const panels = root.querySelectorAll<HTMLElement>('[data-panel]');
+
+		buttons.forEach((button, selected) => {
+			button.addEventListener('click', () => {
+				root.style.setProperty('--selected', String(selected));
+				buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === selected)));
+				panels.forEach((panel, i) => (panel.hidden = i !== selected));
+			});
+		});
+	});
+</script>

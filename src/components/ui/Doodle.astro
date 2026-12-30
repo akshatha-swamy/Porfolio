@@ -1,0 +1,48 @@
+---
+/** Floating hero object. Press and hold to see its second picture. */
+import SwapImage from './SwapImage.astro';
+
+export interface DoodleProps {
+	name: string;
+	label: string;
+	/** Resting angle in degrees. */
+	angle?: number;
+	/** How far it floats, as a CSS translate value. */
+	drift?: string;
+	/** How far it sways, in degrees. */
+	tilt?: number;
+}
+type Props = DoodleProps;
+const { name, label, angle = 0, drift = '0 0', tilt = 0 } = Astro.props;
+---
+
+<div class="doodle" style={`--angle: ${angle}deg; --drift: ${drift}; --tilt: ${tilt}deg;`}>
+	<button type="button" aria-label={label} data-cursor="click">
+		<SwapImage name={name} width={206} height={249} on="press" />
+	</button>
+</div>
+
+<style>
+	.doodle {
+		flex: none;
+		height: var(--doodle-height);
+		aspect-ratio: 206 / 249;
+		rotate: var(--angle);
+	}
+
+	button {
+		display: block;
+		width: 100%;
+		height: 100%;
+		border-radius: var(--radius-tile);
+		animation: drift 1s linear infinite alternate;
+		touch-action: manipulation;
+		user-select: none;
+		-webkit-user-select: none;
+		-webkit-touch-callout: none;
+	}
+
+	button:active {
+		animation-play-state: paused;
+	}
+</style>

@@ -1,0 +1,74 @@
+---
+/** Page section: shared gutter, max width and heading. `card` wraps it in a cream panel. */
+interface Props {
+	title: string;
+	id?: string;
+	card?: boolean;
+	align?: 'center' | 'left';
+	/** Entrance effect, replayed each time the section scrolls into view. */
+	appear?: 'left' | 'pop';
+}
+const { title, id, card = false, align = 'center', appear } = Astro.props;
+---
+
+<section class="section" id={id}>
+	<div class:list={['inner', align, { card }]} data-appear={appear}>
+		<h2 class="heading">{title}</h2>
+		<slot />
+	</div>
+</section>
+
+<style>
+	.section {
+		width: 100%;
+		padding: 0 var(--gutter);
+	}
+
+	.inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--heading-gap);
+		width: 100%;
+		max-width: var(--content-max);
+		margin: 0 auto;
+	}
+
+	.card {
+		background: var(--color-surface);
+		border-radius: var(--radius-card);
+		padding: 80px 60px;
+	}
+
+	.heading {
+		font-family: var(--font-display);
+		font-size: var(--text-heading);
+		color: var(--color-accent);
+		text-align: center;
+	}
+
+	.left {
+		gap: 20px;
+	}
+
+	.left > .heading {
+		text-align: left;
+	}
+
+	@media (min-width: 1200px) {
+		.left {
+			padding: 0 40px;
+		}
+	}
+
+	@media (min-width: 810px) and (max-width: 1199.98px) {
+		.left > .heading {
+			text-align: center;
+		}
+	}
+
+	@media (max-width: 809.98px) {
+		.card {
+			padding: 60px 16px;
+		}
+	}
+</style>

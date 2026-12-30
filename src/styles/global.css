@@ -1,54 +1,198 @@
 @import "tailwindcss";
 
+/*
+ * Design tokens. Sizes and spacing match the published Framer site.
+ * Components must use these instead of hardcoded values. They are also available
+ * as Tailwind utilities (bg-surface, text-accent, font-display, rounded-card ...).
+ */
+@theme static {
+	/* Colors */
+	--color-bg: #ede6d6;
+	--color-surface: #fef9ee;
+	--color-surface-alt: #fdf6e9;
+	--color-accent: #8e5858;
+	--color-body: #3f3f3f;
+	--color-ink: #000000;
+	--color-inverse: #ffffff;
+	--color-glass: #ffffff1a;
+
+	/* Fonts */
+	--font-display: var(--font-otomanopee);
+	--font-sans: var(--font-poppins);
+	--font-logo: var(--font-plaster);
+
+	/* Type scale (desktop; mobile values below) */
+	--text-hero: 64px;
+	--text-heading: 40px;
+	--text-title: 40px;
+	--text-control: 24px;
+	--text-body: 20px;
+	--text-body--line-height: 30px;
+	--text-bio: 20px;
+	--text-bio--line-height: 31px;
+	--text-label: 20px;
+	--text-ui: 16px;
+	--text-tag: 14px;
+
+	/* Radii */
+	--radius-button: 12px;
+	--radius-tile: 16px;
+	--radius-media: 20px;
+	--radius-card: 24px;
+	--radius-card-lg: 40px;
+	--radius-pill: 62px;
+}
 
 :root {
-		--bg: #ede6d6;
-		--card-bg: #fef9ee;
-		--card-bg-2: #fdf6ea;
-		--accent: #8f5858;
-		--text-main: #404040;
-		--text-black: #000000;
-	}
+	/* Layout */
+	--gutter: 60px;
+	--section-gap: 80px;
+	--heading-gap: 40px;
+	--content-max: 1200px;
+	--icon-size: 80px;
+	--icon-gap: 40px;
 
-	* {
-		margin: 0;
-		padding: 0;
-		box-sizing: border-box;
-	}
+	/* Motion, from Framer. Every spring there uses bounce 0.2; only the duration changes. */
+	--ease-spring: linear(0, 0.079, 0.249, 0.438, 0.609, 0.748, 0.852, 0.923, 0.969, 0.995, 1.009, 1.014, 1.015, 1.013, 1.01, 1.008, 1.005, 1.003, 1.002, 1.001, 1);
+	--spring: 0.4s var(--ease-spring);
+	--spring-slow: 0.8s var(--ease-spring);
+}
 
+/*
+ * Breakpoints, from Framer: desktop from 1200px, tablet 810 to 1199px, phone below 810px.
+ */
+@media (max-width: 1199.98px) {
+	:root {
+		--text-hero: 50px;
+		--text-title: 20px;
+		--text-body: 12px;
+		--text-body--line-height: 20px;
+		--text-tag: 12px;
+		--text-bio--line-height: 30px;
+
+		--gutter: 30px;
+	}
+}
+
+@media (max-width: 809.98px) {
+	:root {
+		--text-hero: 32px;
+		--text-heading: 24px;
+		--text-control: 12px;
+		--text-bio: 16px;
+
+		--gutter: 16px;
+		--icon-size: 60px;
+	}
+}
+
+@layer base {
 	html {
 		scroll-behavior: smooth;
 	}
 
 	body {
-		background: var(--bg);
-		font-family: 'Poppins', sans-serif;
-		color: var(--text-main);
-		overflow-x: hidden;
+		background: var(--color-bg);
+		font-family: var(--font-sans);
+		line-height: 1.2;
+		color: var(--color-body);
+		overflow-x: clip;
 	}
 
-	img {
-		max-width: 100%;
-		display: block;
+	[id] {
+		scroll-margin-top: 112px;
 	}
 
-	.heading {
-		font-family: 'Otomanopee One', cursive;
-		color: var(--accent);
-		font-size: 40px;
-		text-align: center;
+	button {
+		cursor: pointer;
 	}
 
-	.container {
-		width: 100%;
-		padding: 0 60px;
+	:focus-visible {
+		outline: 3px solid var(--color-accent);
+		outline-offset: 3px;
 	}
 
-	@media (max-width: 900px) {
-		.container {
-			padding: 0 24px;
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
 		}
-		.heading {
-			font-size: 28px;
+
+		*,
+		::before,
+		::after {
+			transition-duration: 0s !important;
+			animation: none !important;
 		}
 	}
+}
+
+/*
+ * Appear effects. `data-appear` elements animate each time they enter or leave the screen.
+ * The `motion` class is only set when scripts run and reduced motion is off.
+ */
+.motion [data-appear] {
+	opacity: 0;
+	transition:
+		opacity var(--spring-slow),
+		translate var(--spring-slow),
+		scale var(--spring-slow);
+}
+
+.motion [data-appear='left'] {
+	translate: -150px 0;
+}
+
+.motion [data-appear='pop'] {
+	translate: 0 50px;
+	scale: 0.5;
+}
+
+.motion [data-appear].in-view {
+	opacity: 1;
+	translate: none;
+	scale: none;
+}
+
+/* Looping drift: moves by --drift and turns by --tilt, back and forth. */
+@keyframes drift {
+	to {
+		translate: var(--drift, 0 0);
+		rotate: var(--tilt, 0deg);
+	}
+}
+
+/* Custom cursors: a "Click" pill, and an inverting circle over the toolbox. */
+.cursor {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 200;
+	display: grid;
+	place-items: center;
+	border-radius: 30px;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.15s;
+}
+
+.cursor[data-type='click'] {
+	padding: 10px 20px;
+	background: var(--color-ink);
+	color: var(--color-surface);
+	font-size: var(--text-ui);
+	opacity: 1;
+}
+
+.cursor[data-type='blend'] {
+	width: 60px;
+	height: 60px;
+	background: var(--color-inverse);
+	font-size: 0;
+	mix-blend-mode: difference;
+	opacity: 1;
+}
+
+.custom-cursor [data-cursor],
+.custom-cursor [data-cursor] * {
+	cursor: none;
+}

@@ -1,102 +1,76 @@
-<section class="skills-section">
-		<div class="card">
-			<h2 class="heading">My Skills</h2>
-			<div class="skills-row">
-				<div class="skill-col">
-					<div class="skill-image skill-image--dev" aria-hidden="true" >
-						<img src="/images/dev_skills.png" alt="development skills" />
-					</div>
-					
-				</div>
-				<div class="skill-col skill-col--right">
-					<div class="skill-image skill-image--design" aria-hidden="true" >
-						<img src="/images/design_skills.png" alt="design skills" />
-					</div>
-				</div>
-			</div>
-		</div>
-</section>
+---
+import Section from './ui/Section.astro';
+---
+
+<Section title="My Skills" card appear="pop">
+	<!-- Both exports already include the tilt, arrow and label from Framer. -->
+	<div class="skills">
+		<img
+			data-drag
+			loading="lazy"
+			draggable="false"
+			src="/images/skills_design.webp"
+			width="2342"
+			height="2086"
+			alt="Design skills: problem solving, user research, wireframing, visual design, prototyping, responsive design, design systems, usability testing."
+		/>
+		<img
+			data-drag
+			loading="lazy"
+			draggable="false"
+			src="/images/skills_development.webp"
+			width="2324"
+			height="2201"
+			alt="Development skills: component based UI, frontend development, responsive layouts, version control. Experience: Associate Software Engineer at Accenture, 1 year 6 months."
+		/>
+	</div>
+</Section>
 
 <style>
-	.skills-section {
-		padding:0 60px;
+	.skills {
 		display: flex;
+		align-items: center;
 		justify-content: center;
+		gap: 70px;
 	}
 
-	.card {
-		background: var(--card-bg);
-		width: 100%;
-		border-radius: 24px;
-		padding: 80px 60px;
-		display: flex;
-		flex-direction: column;
-		gap: 40px;
-		max-width: 1500px;
-	}
-
-	.skills-row {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-	}
-
-	.skill-col {
+	/* Drag a card and let go: it springs back to its place. */
+	img {
 		flex: 1;
-		min-width: 280px;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 24px;
+		width: 0;
+		max-width: 560px;
+		height: auto;
+		cursor: grab;
+		user-select: none;
+		-webkit-user-select: none;
+		transition:
+			scale var(--spring),
+			translate var(--spring);
 	}
 
-	.skill-col--right {
-		align-items: center;
-	}
-
-	.skill-image {
-		width: 100%;
-		max-width: 480px;
-		border-radius: 16px;
-	}
-
-	.skill-image--dev {
-		transform: rotate(-3deg);
-	}
-
-	.skill-image--design {
-		transform: rotate(3deg);
-	}
-
-	.skill-label {
-		font-family: 'Otomanopee One', cursive;
-		font-size: 20px;
-		color: var(--text-main);
-		text-align: center;
-	}
-	.skill-image img {
-	width: 100%;
-	height: 100%;
-	object-fit: contain;
-	display: block;
-}
-
-@media (max-width: 1024px) {
-	.projects-section {
-		padding: 0 40px;
-	}
-}
-
-	@media (max-width: 767px) {
-		.skills-section {
-		padding:0 16px;
-	}
-		.card {
-			padding: 40px 24px;
+	@media (hover: hover) {
+		img:hover {
+			scale: 1.1;
 		}
-		.skills-row {
-			flex-direction: column-reverse;
-			gap: 40px;
+	}
+
+	img:global(.dragging) {
+		position: relative;
+		z-index: 1;
+		cursor: grabbing;
+		transition: scale var(--spring);
+	}
+
+	@media (max-width: 1199.98px) {
+		.skills {
+			flex-direction: column;
+			gap: 30px;
+		}
+
+		img {
+			flex: none;
+			width: 100%;
+			max-width: none;
 		}
 	}
 </style>

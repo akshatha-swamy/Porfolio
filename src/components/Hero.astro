@@ -1,164 +1,111 @@
-<section class="hero">
-  <div class="doodles">
-    <div class="flex md:flex-col justify-between doodle-box">
-      <div class="doodle doodle--headphone flex justify-end" aria-hidden="true">
-		<img
-			class="lg:w-1/2"
-			src="/images/headphone_default.png"
-			alt="Headphone"
-			onmouseenter="this.src='/images/headphone_hover.png'"
-			onmouseleave="this.src='/images/headphone_default.png'"
-			/>
-      </div>
-      <div class="doodle doodle--folder flex justify-center" aria-hidden="true">
-		<img
-			class="lg:w-1/2 rotate-[-21deg]"
-			src="/images/file_default.png"
-			alt="File"
-			onmouseenter="this.src='/images/file_hover.png'"
-			onmouseleave="this.src='/images/file_default.png'"
-			/>
-       
-      </div>
-      <div class="doodle doodle--paint flex justify-end" aria-hidden="true">
-		<img
-		class="lg:w-1/2"
-			src="/images/paint_default.png"
-			alt="Paint"
-			onmouseenter="this.src='/images/paint_hover.png'"
-			onmouseleave="this.src='/images/paint_default.png'"
-			/>
-    
-      </div>
-    </div>
-    <div class="flex flex-col justify-between doodle-box w-full">
-      <div class="doodle doodle--plant flex justify-center items-center" aria-hidden="true">
-		<img
-			class="w-[35%] lg:w-1/2"
-			src="/images/plant_default.png"
-			alt="Plant"
-			onmouseenter="this.src='/images/plant_hover.png'"
-			onmouseleave="this.src='/images/plant_default.png'"
-			/>
-      </div>
-      <div class="title-block flex flex-col justify-center">
-        <p class="name">AKSHATHA</p>
-        <p class="role">UI UX Designer | Software Engineer</p>
-      </div>
-       
+---
+import Doodle, { type DoodleProps } from './ui/Doodle.astro';
 
-       <div class="doodle doodle--notebook flex justify-center" aria-hidden="true">
-		  <img
-			class="w-[35%] lg:w-1/2"
-			src="/images/notebook_default.png"
-			alt="notebook"
-			onmouseenter="this.src='/images/notebook_hover.png'"
-			onmouseleave="this.src='/images/notebook_default.png'"
-			/>
-      </div>
-     
-    
-    </div>
-    <div class="flex md:flex-col justify-between doodle-box">
-      
-      <div class="doodle doodle--sticky flex justify-start" aria-hidden="true">
-		<img
-			class="lg:w-1/2"
-			src="/images/notes_default.png"
-			alt="notes"
-			onmouseenter="this.src='/images/notes_hover.png'"
-			onmouseleave="this.src='/images/notes_default.png'"
-			/>
+const top: DoodleProps[] = [
+	{ name: 'headphone', label: 'Headphones: focus mode', angle: 12, drift: '0 8px' },
+	{ name: 'plant', label: 'Plant: creative growth', tilt: 5 },
+	{ name: 'notes', label: 'Sticky notes', angle: -17, drift: '0 6px' }
+];
+const bottom: DoodleProps[] = [
+	{ name: 'paint', label: 'Paint brush: it’s a therapy', angle: -1, drift: '0 6px' },
+	{ name: 'notebook', label: 'Notebook: let’s ideate', drift: '-6px 0' },
+	{ name: 'cat', label: 'Cat: this is how I am', angle: -12, drift: '0 6px' }
+];
+---
 
-      </div>
-      
-      <div class="doodle doodle--figma flex justify-center" aria-hidden="true">
-		<img
-			class="lg:w-1/2 rotate-[-21deg]"
-			src="/images/figma_default.png"
-			alt="figma"
-			onmouseenter="this.src='/images/figma_hover.png'"
-			onmouseleave="this.src='/images/figma_default.png'"
-			/>
-      </div>
-     
-    
-      <div class="doodle doodle--sticker" aria-hidden="true">
-		<img
-			class="lg:w-1/2 rotate-4"
-			src="/images/cat_default.png"
-			alt="cat"
-			onmouseenter="this.src='/images/cat_hover.png'"
-			onmouseleave="this.src='/images/cat_default.png'"
-			/>
-      </div>
-    </div>
-  </div>
+<section class="hero" id="top">
+	<div class="row">{top.map((doodle) => <Doodle {...doodle} />)}</div>
+	<div class="row middle">
+		<Doodle name="file" label="Folder: most used apps" angle={-11} drift="0 6px" />
+		<div class="title-block">
+			<h1>AKSHATHA</h1>
+			<p>UI UX Designer | Software Engineer</p>
+		</div>
+		<Doodle name="figma" label="Figma: let’s add color" angle={12} drift="0 -6px" />
+	</div>
+	<div class="row">{bottom.map((doodle) => <Doodle {...doodle} />)}</div>
 </section>
 
 <style>
-  .hero {
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-	background-image: url("/images/baanner.png");
-  }
+	.hero {
+		--doodle-height: min(200px, 24svh);
 
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		height: 100svh;
+		min-height: 480px;
+		padding-top: 40px;
+		overflow: clip;
+		background: url('/images/banner_bg.png') center / cover;
+	}
 
-  .doodles {
-    display: flex;
-    align-items: stretch;
-    justify-content: center;
-    gap: 27px;
-    width: 100%;
-    max-width: 1158px;
-    height: 648px;
-    padding:60px;
-  }
+	.row {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 90px;
+		width: 100%;
+	}
 
+	.middle {
+		gap: 100px;
+	}
 
+	.title-block {
+		text-align: center;
+		white-space: nowrap;
+	}
 
-  .title-block {
-    text-align: center;
-  }
+	h1 {
+		color: var(--color-accent);
+		font-family: var(--font-display);
+		font-size: var(--text-hero);
+	}
 
-  .name {
-    font-family: "Otomanopee One", cursive;
-    color: var(--accent);
-    font-size: 64px;
-    line-height: 1.1;
-  }
+	p {
+		color: var(--color-ink);
+		font-size: var(--text-label);
+		font-weight: 500;
+	}
 
-  .role {
-    font-family: "Poppins", sans-serif;
-    font-weight: 500;
-    font-size: 20px;
-    color: var(--text-black);
-    margin-top: 6px;
-  }
-  
+	@media (max-width: 1199.98px) {
+		.hero {
+			--doodle-height: min(180px, 24svh);
+		}
 
-  @media (max-width: 767px) {
-    .hero {
-      height: 100vh;
-      padding: 120px 0 60px;
-    }
-    .doodles {
-	  flex-direction: column;
-      height: auto;
-      padding: 0 16px;
-      gap: 10px;
-    }
-    .name {
-      font-size: 44px;
-    }
-    .doodle {
-      font-size: 44px;
-    }
-    .role{
-      font-size: 16px;
-      font-weight: 400;
-    }
-  }
+		p {
+			font-size: var(--text-ui);
+		}
+
+		.middle {
+			--doodle-height: min(200px, 24svh);
+
+			gap: 50px;
+		}
+	}
+
+	@media (max-width: 809.98px) {
+		.hero {
+			--doodle-height: min(145px, 37.2vw, 17.2svh);
+
+			padding-top: 60px;
+		}
+
+		.row {
+			gap: 11px;
+		}
+
+		.middle {
+			--doodle-height: min(120px, 14.3svh);
+
+			flex-direction: column;
+			gap: 9px;
+		}
+
+		.title-block {
+			padding: 5px 0;
+		}
+	}
 </style>

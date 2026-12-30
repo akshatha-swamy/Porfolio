@@ -1,0 +1,156 @@
+---
+/**
+ * Project page: a full-width hero followed by large images.
+ * Tall images are cut into strips so the browser only loads and draws what is near the screen.
+ */
+import Layout from '../layouts/Layout.astro';
+import images from '../data/work-images.json';
+import Footer from './Footer.astro';
+import Navbar from './Navbar.astro';
+
+interface Props {
+	title: string;
+	slug: keyof typeof images;
+	background: string;
+	/** Color of the navbar links. */
+	accent: string;
+	/** Space between images. */
+	gap?: string;
+}
+const { title, slug, background, accent, gap = '60px' } = Astro.props;
+
+const fileWidths = [800, 1200, 1600, 2400, 3200];
+
+// Tells the browser how wide each kind of image is shown. Matches the side margins below.
+const sizes: Record<string, string> = {
+	full: '100vw',
+	default: '(min-width: 1200px) calc(100vw - 240px), (min-width: 810px) calc(100vw - 120px), calc(100vw - 32px)',
+	narrow: '(min-width: 1200px) calc(100vw - 360px), (min-width: 810px) calc(100vw - 120px), calc(100vw - 32px)',
+	wide: '(min-width: 1200px) calc(100vw - 240px), (min-width: 810px) calc(100vw - 100px), calc(100vw - 32px)',
+	band: '(min-width: 1200px) calc(100vw - 240px), (min-width: 810px) calc(100vw - 180px), calc(100vw - 240px)'
+};
+---
+
+<Layout title={`${title} — Akshatha`}>
+	<Navbar accent={accent} />
+	<main class:list={['work', slug]} style={`--gap: ${gap}; background: ${background};`}>
+		{
+			images[slug].map((image, i) => (
+				<div class:list={['image', image.width]}>
+					{image.strips.map(([width, height], strip) => {
+						const file = (w: number) => `/images/works/${slug}/${image.id}-${strip + 1}-${w}.webp`;
+						const first = i === 0 && strip === 0;
+						return (
+							<img
+								src={file(1600)}
+								srcset={fileWidths.map((w) => `${file(w)} ${w}w`).join(', ')}
+								sizes={sizes[image.width]}
+								width={width}
+								height={height}
+								alt={strip === 0 ? image.alt : ''}
+								loading={i === 0 ? 'eager' : 'lazy'}
+								fetchpriority={first ? 'high' : undefined}
+								decoding="async"
+							/>
+						);
+					})}
+				</div>
+			))
+		}
+		<slot />
+	</main>
+	<Footer />
+</Layout>
+
+<style>
+	.work {
+		display: flex;
+		flex-direction: column;
+		gap: var(--gap);
+		padding-bottom: var(--gap);
+	}
+
+	.image {
+		padding: 0 var(--side, 0);
+	}
+
+	.default,
+	.wide {
+		--side: 120px;
+	}
+
+	.narrow {
+		--side: 180px;
+	}
+
+	.band {
+		--side: 120px;
+
+		background: #e8f0fd;
+	}
+
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	@media (max-width: 1199.98px) {
+		.default,
+		.narrow {
+			--side: 60px;
+		}
+
+		/* Framer keeps a 60px right margin on these at tablet size. */
+		.wide {
+			padding: 0 60px 0 40px;
+		}
+
+		.band {
+			padding-right: 60px;
+		}
+	}
+
+	@media (max-width: 809.98px) {
+		.default,
+		.narrow,
+		.wide {
+			padding: 0 16px;
+		}
+
+		.band {
+			padding: 0 120px;
+		}
+
+		.ios-presentation .full {
+			margin-bottom: -30px;
+		}
+	}
+</style>
+
+<script>
+	/*
+	 * Once the first view is ready, load the rest in the background, so sections and the
+	 * prototype are already there when you scroll to them. Skipped for visitors saving data.
+	 */
+	const saveData = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+
+	async function loadRest() {
+		document.querySelectorAll('iframe').forEach((frame) => (frame.loading = 'eager'));
+		for (const image of document.querySelectorAll<HTMLImageElement>('.work img')) {
+			image.loading = 'eager';
+			// One at a time, so anything on screen still comes first.
+			if (!image.complete) {
+				await new Promise((done) => {
+					image.addEventListener('load', done, { once: true });
+					image.addEventListener('error', done, { once: true });
+				});
+			}
+		}
+	}
+
+	if (!saveData) {
+		if (document.readyState === 'complete') loadRest();
+		else addEventListener('load', loadRest);
+	}
+</script>
