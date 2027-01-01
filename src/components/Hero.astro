@@ -70,8 +70,12 @@ const bottom: DoodleProps[] = [
 		gap: 100px;
 	}
 
+	/* Same size as its doodle: Safari would otherwise stretch it and push the folder off-centre. */
 	.folder {
 		position: relative;
+		flex: none;
+		height: var(--doodle-height);
+		aspect-ratio: 206 / 249;
 	}
 
 	/* Keeps the open panel above everything else in the banner. */
