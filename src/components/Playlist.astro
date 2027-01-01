@@ -1,0 +1,78 @@
+---
+/** Spotify player. Opens from any `data-opens="playlist"` button. */
+import Dialog from './ui/Dialog.astro';
+
+/** The playlist's share link from Spotify. It must be public. */
+const playlist = 'https://open.spotify.com/playlist/1P2vyHGMH9JRLtSVlwErqh';
+
+const embed = `https://open.spotify.com/embed${new URL(playlist).pathname}`;
+---
+
+<Dialog id="playlist" title="My focus playlist">
+	<iframe
+		title="Spotify playlist player"
+		data-src={embed}
+		allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+	<p>Hearing short previews? Log in to Spotify for full songs.</p>
+	<a href={playlist} target="_blank" rel="noopener">Open in Spotify<span class="sr-only"> (new tab)</span></a>
+</Dialog>
+
+<script>
+	import { setUpDialog } from '../scripts/dialog';
+
+	const player = document.querySelector<HTMLIFrameElement>('#playlist iframe')!;
+	setUpDialog('playlist', {
+		// Spotify only loads once the visitor asks for it.
+		opened: () => (player.src = player.dataset.src!),
+		// A hidden player would keep playing, so closing stops the music.
+		closed: () => player.removeAttribute('src')
+	});
+</script>
+
+<style>
+	iframe {
+		width: 100%;
+		/* Below 352px Spotify switches to a tiny player that does not fill the frame. */
+		height: clamp(352px, 60dvh, 420px);
+		margin: 20px 0 16px;
+		border-radius: 12px;
+		background: var(--color-bg);
+	}
+
+	p {
+		line-height: 1.5;
+	}
+
+	a {
+		display: inline-block;
+		padding: 10px 0;
+		color: var(--color-accent);
+		font-weight: 500;
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+
+	/* A taller player, and a button that is easy to tap. */
+	@media (max-width: 809.98px) {
+		iframe {
+			height: clamp(352px, 100dvh - 236px, 480px);
+			margin: 14px 0 12px;
+		}
+
+		p {
+			font-size: 14px;
+			text-align: center;
+		}
+
+		a {
+			display: block;
+			margin-top: 12px;
+			padding: 14px;
+			border-radius: var(--radius-button);
+			background: var(--color-accent);
+			color: var(--color-inverse);
+			text-align: center;
+			text-decoration: none;
+		}
+	}
+</style>

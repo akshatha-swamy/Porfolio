@@ -1,0 +1,221 @@
+---
+/** Flip-through notebook with the Metelo story. Opens from any `data-opens="notebook"` button. */
+import Dialog from './ui/Dialog.astro';
+
+/** Must be shared as "Anyone with the link can view". */
+const researchBoard = 'https://www.figma.com/board/LcCQOc7QtDu2m43pr3L4Lb/UX-Research--Metelo?node-id=0-1';
+---
+
+<Dialog id="notebook" title="From sketch to screen">
+	<div class="book" data-book>
+		<article data-page>
+			<h3>The problem</h3>
+			<p class="big">Investing in digital metals feels confusing.</p>
+			<p>People want a simple, transparent way in. But doubts about purity, pricing and financial terms make it hard to decide.</p>
+			<p>So I designed <strong>Metelo</strong>, an app to invest beyond gold.</p>
+		</article>
+		<article data-page hidden>
+			<h3>What people told me</h3>
+			<ul class="stats">
+				<li><strong>13</strong> people surveyed</li>
+				<li><strong>8</strong> people interviewed</li>
+				<li><strong>46.2%</strong> trust digital metal investing</li>
+			</ul>
+			<p>People were interested, but trust was a big barrier.</p>
+		</article>
+		<article data-page hidden>
+			<h3>The research board</h3>
+			<img src="/images/notebook_research.webp" width="900" height="495" loading="lazy" draggable="false" alt="Part of a user journey map from the Metelo research board" />
+			<p>Interviews, insights, journey maps and user flows, all in one place.</p>
+			<a href={researchBoard} target="_blank" rel="noopener">Open the UX research in Figma<span class="sr-only"> (new tab)</span></a>
+		</article>
+		<article data-page hidden>
+			<h3>Sketches</h3>
+			<img class="sketch" src="/images/notebook_sketches.webp" width="900" height="535" loading="lazy" draggable="false" alt="Hand-drawn Metelo screens: a list of metals, a gold price chart and a review page" />
+			<p>Pen and paper first, to try ideas quickly.</p>
+		</article>
+		<article data-page hidden>
+			<h3>Wireframes</h3>
+			<img src="/images/notebook_wireframes.webp" width="900" height="497" loading="lazy" draggable="false" alt="Black and white digital wireframes of the Metelo app" />
+			<p>Then the structure, before any color.</p>
+		</article>
+		<article data-page hidden>
+			<h3>Usability testing</h3>
+			<ul class="stats">
+				<li><strong>13</strong> users</li>
+				<li><strong>3</strong> tasks: onboarding, creating a SIP and selling metal</li>
+				<li><strong>100%</strong> finished every task</li>
+			</ul>
+			<p>Each task took 1.5 minutes or less on average.</p>
+		</article>
+		<article data-page hidden>
+			<h3>The final design</h3>
+			<img src="/images/notebook_final.webp" width="900" height="762" loading="lazy" draggable="false" alt="Final Metelo home screen on a phone, surrounded by gold and silver" />
+			<a href="/ux-case-study">See the full case study</a>
+		</article>
+		<div class="rings" aria-hidden="true"></div>
+	</div>
+
+	<div class="controls">
+		<button type="button" data-turn="-1" disabled>Back</button>
+		<p data-counter role="status"></p>
+		<button type="button" data-turn="1">Next</button>
+	</div>
+</Dialog>
+
+<script>
+	import { setUpNotebook } from '../scripts/notebook';
+	setUpNotebook();
+</script>
+
+<style>
+	.book {
+		position: relative;
+		height: clamp(330px, 56dvh, 430px);
+		margin: 18px 0 16px;
+		border-radius: 14px;
+		background: #b98d5e;
+		box-shadow: 0 0 0 5px #b98d5e;
+		perspective: 1800px;
+	}
+
+	article {
+		position: absolute;
+		inset: 0 50% 0 0;
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+		padding: 22px 34px 22px 24px;
+		overflow: hidden;
+		border-radius: 10px 0 0 10px;
+		/* Squared paper. */
+		background:
+			linear-gradient(rgb(142 88 88 / 0.09) 1px, transparent 1px) 0 0 / 100% 22px,
+			linear-gradient(90deg, rgb(142 88 88 / 0.09) 1px, transparent 1px) 0 0 / 22px 100%,
+			#fffdf6;
+		color: var(--color-ink);
+		line-height: 1.5;
+		transform-origin: right;
+		backface-visibility: hidden;
+	}
+
+	article[hidden] {
+		display: none;
+	}
+
+	article:nth-of-type(even) {
+		inset: 0 0 0 50%;
+		padding: 22px 24px 22px 34px;
+		border-radius: 0 10px 10px 0;
+		transform-origin: left;
+	}
+
+	h3 {
+		color: var(--color-accent);
+		font-family: var(--font-display);
+		font-size: 22px;
+	}
+
+	.big {
+		font-size: 21px;
+		font-weight: 500;
+		line-height: 1.35;
+	}
+
+	strong {
+		font-weight: 600;
+	}
+
+	.stats {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.stats strong {
+		display: block;
+		color: var(--color-accent);
+		font-size: 30px;
+		line-height: 1.15;
+	}
+
+	img {
+		width: 100%;
+		min-height: 0;
+		border-radius: 8px;
+		object-fit: contain;
+	}
+
+	/* Blends the scanned paper into the page. */
+	.sketch {
+		border-radius: 0;
+		mix-blend-mode: multiply;
+	}
+
+	a {
+		align-self: flex-start;
+		color: var(--color-accent);
+		font-weight: 600;
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+
+	.rings {
+		position: absolute;
+		inset: 12px auto 12px 50%;
+		z-index: 5;
+		width: 34px;
+		background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='26'%3E%3Ccircle cx='4' cy='15' r='3' fill='%23c9bfae'/%3E%3Ccircle cx='30' cy='15' r='3' fill='%23c9bfae'/%3E%3Cpath d='M4 15C6 3 28 3 30 15' fill='none' stroke='%23333' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")
+			center / 34px 26px no-repeat space;
+		translate: -50% 0;
+		pointer-events: none;
+	}
+
+	.controls {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+	}
+
+	button {
+		min-width: 96px;
+		min-height: 46px;
+		padding: 10px 18px;
+		border-radius: var(--radius-button);
+		background: var(--color-accent);
+		color: var(--color-inverse);
+		font-weight: 500;
+	}
+
+	button:hover {
+		background: var(--color-ink);
+	}
+
+	button:disabled {
+		background: var(--color-bg);
+		color: var(--color-body);
+		opacity: 0.6;
+		cursor: default;
+	}
+
+	/* One page at a time, bound on the left. */
+	@media (max-width: 809.98px) {
+		.book {
+			height: clamp(340px, 60dvh, 440px);
+			margin: 16px 5px;
+		}
+
+		article,
+		article:nth-of-type(even) {
+			inset: 0;
+			padding: 20px 20px 20px 40px;
+			border-radius: 10px;
+			transform-origin: left;
+		}
+
+		.rings {
+			left: 14px;
+		}
+	}
+</style>

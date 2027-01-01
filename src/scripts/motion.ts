@@ -81,7 +81,15 @@ function customCursor() {
 		else delete cursor.dataset.type;
 	};
 
+	let x = 0;
+	let y = 0;
+	// What is under a still mouse changes when the page scrolls or a click switches painting on or off.
+	const refresh = () => requestAnimationFrame(() => setType(document.elementFromPoint(x, y)));
+	addEventListener('scroll', refresh, { passive: true });
+	addEventListener('click', refresh);
+
 	addEventListener('pointermove', (event) => {
+		({ clientX: x, clientY: y } = event);
 		setType(event.target as Element);
 		cursor.style.transform = `translate(${event.clientX}px, ${event.clientY}px) translate(-50%, -50%)`;
 	});

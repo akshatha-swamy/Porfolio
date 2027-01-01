@@ -1,0 +1,228 @@
+---
+/** Cartoon cat that runs in, says something kind and runs on. Sent off by the `data-cat-toggle` button. */
+---
+
+<div class="runner" data-cat>
+	<p class="bubble" data-cat-message role="status"></p>
+	<svg viewBox="0 0 200 150" aria-hidden="true">
+		<g class="bob">
+			<path class="tail" d="M44 86 C22 84 12 66 20 44" />
+			<g class="far">
+				<path class="leg back-far" d="M62 96 V132" />
+				<path class="leg front-far" d="M122 96 V132" />
+			</g>
+			<ellipse class="fur" cx="88" cy="88" rx="52" ry="29" />
+			<ellipse class="cream" cx="96" cy="104" rx="34" ry="11" />
+			<path class="stripes" d="M62 63 q-4 10 0 19 M78 60 q-4 11 0 21 M94 60 q-4 10 0 19" />
+			<path class="leg back" d="M52 96 V134" />
+			<path class="leg front" d="M112 98 V134" />
+			<g class="head">
+				<path class="fur" d="M112 44 L112 10 Q114 6 118 9 L140 28 Z M174 44 L180 11 Q179 6 174 8 L150 28 Z" />
+				<path class="pink" d="M118 34 L118 18 L131 29 Z M170 34 L174 18 L160 28 Z" />
+				<ellipse class="fur" cx="145" cy="60" rx="42" ry="36" />
+				<path class="stripes" d="M145 26 v12 M133 28 l2 10 M157 28 l-2 10" />
+				<ellipse class="cream" cx="150" cy="77" rx="22" ry="15" />
+				<circle class="blush" cx="119" cy="75" r="7" />
+				<circle class="blush" cx="177" cy="75" r="6" />
+				<path class="shades" d="M110 48 H184 L180 60 Q176 68 166 67 Q156 66 153 56 H146 Q142 67 130 67 Q118 67 114 59 Z" />
+				<path class="shine" d="M121 53 l-3 7 M163 53 l-3 7" />
+				<path class="pink" d="M146 71 h9 l-4.5 5 Z" />
+				<path class="line" d="M150.5 76 v3 q-4 6 -9 2 M150.5 79 q4 6 9 2" />
+				<path class="line" d="M124 80 l-16 -2 M125 85 l-15 4 M176 80 l14 -2 M175 85 l13 4" />
+			</g>
+		</g>
+	</svg>
+</div>
+
+<script>
+	import { setUpRunningCat } from '../scripts/running-cat';
+	setUpRunningCat();
+</script>
+
+<style>
+	.runner {
+		position: fixed;
+		bottom: 28px;
+		left: 0;
+		z-index: 150;
+		width: 210px;
+		pointer-events: none;
+		/* Waits out of sight on the left. */
+		translate: calc(-100% - 60px);
+	}
+
+	svg {
+		width: 100%;
+		overflow: visible;
+		/* White sticker edge, like the cat in the banner. */
+		filter: drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff)
+			drop-shadow(0 -2.5px 0 #fff) drop-shadow(0 5px 6px rgb(0 0 0 / 0.25));
+	}
+
+	.fur {
+		fill: #f3ac62;
+	}
+
+	.cream {
+		fill: #fff1dc;
+	}
+
+	.pink {
+		fill: #f28b8b;
+	}
+
+	.blush {
+		fill: #f28b8b;
+		opacity: 0.55;
+	}
+
+	.shades {
+		fill: #161616;
+	}
+
+	.tail,
+	.leg,
+	.stripes,
+	.shine,
+	.line {
+		fill: none;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.leg {
+		stroke: #f3ac62;
+		stroke-width: 15;
+		transform-box: fill-box;
+		transform-origin: top;
+	}
+
+	.far .leg {
+		stroke: #d98f45;
+	}
+
+	.tail {
+		stroke: #e59a4f;
+		stroke-width: 12;
+		transform-origin: 44px 86px;
+		animation: wag 0.5s ease-in-out infinite alternate;
+	}
+
+	.stripes {
+		stroke: #d98f45;
+		stroke-width: 5;
+	}
+
+	.shine {
+		stroke: #ffffff;
+		stroke-width: 2.5;
+		opacity: 0.7;
+	}
+
+	.line {
+		stroke: #5b3a22;
+		stroke-width: 1.8;
+	}
+
+	.head {
+		transform-origin: 140px 80px;
+		animation: nod 0.9s ease-in-out infinite alternate;
+	}
+
+	/* Nothing moves while it waits out of sight. */
+	.runner:not(.out) * {
+		animation-play-state: paused;
+	}
+
+	.running .bob {
+		animation: bob 0.16s ease-in-out infinite alternate;
+	}
+
+	.running .leg {
+		animation: stride 0.2s ease-in-out infinite alternate;
+	}
+
+	.running .front,
+	.running .back-far {
+		animation-direction: alternate-reverse;
+	}
+
+	.running .head {
+		animation-duration: 0.32s;
+	}
+
+	.bubble {
+		position: absolute;
+		bottom: calc(100% + 14px);
+		left: 50%;
+		width: max-content;
+		max-width: min(300px, calc(100vw - 32px));
+		padding: 14px 20px;
+		border-radius: var(--radius-media);
+		background: var(--color-surface);
+		box-shadow: 0 6px 18px rgb(0 0 0 / 0.18);
+		color: var(--color-ink);
+		font-size: var(--text-ui);
+		font-weight: 500;
+		line-height: 1.45;
+		text-align: center;
+		text-wrap: balance;
+		translate: -50% 0;
+		scale: 0;
+		transform-origin: bottom;
+		transition: scale var(--spring);
+	}
+
+	.bubble::after {
+		position: absolute;
+		top: 100%;
+		left: 50%;
+		border: 10px solid transparent;
+		border-top-color: var(--color-surface);
+		content: '';
+		translate: -50% -1px;
+	}
+
+	.talking .bubble {
+		scale: 1;
+	}
+
+	@keyframes stride {
+		from {
+			rotate: 38deg;
+		}
+		to {
+			rotate: -38deg;
+		}
+	}
+
+	@keyframes bob {
+		to {
+			translate: 0 -7px;
+		}
+	}
+
+	@keyframes wag {
+		from {
+			rotate: -10deg;
+		}
+		to {
+			rotate: 14deg;
+		}
+	}
+
+	@keyframes nod {
+		from {
+			rotate: -2deg;
+		}
+		to {
+			rotate: 4deg;
+		}
+	}
+
+	@media (max-width: 809.98px) {
+		.runner {
+			width: 150px;
+		}
+	}
+</style>

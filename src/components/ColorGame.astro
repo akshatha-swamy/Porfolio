@@ -1,0 +1,237 @@
+---
+/** Logo color quiz. Opens from any `data-opens="color-game"` button. */
+import Dialog from './ui/Dialog.astro';
+
+const options = [0, 1, 2, 3];
+---
+
+<Dialog id="color-game" title="Color the logo">
+	<div class="round" data-round>
+		<div class="status">
+			<p data-progress></p>
+			<p class="points">Points: <strong data-points>0</strong></p>
+		</div>
+
+		<svg class="logo" data-logo aria-hidden="true"><path></path></svg>
+		<p class="question" data-question tabindex="-1"></p>
+
+		<div class="options">
+			{
+				options.map(() => (
+					<button type="button" class="option" data-option>
+						<span class="swatch" />
+						<span class="hex" data-hex />
+						<span class="mark" data-mark />
+					</button>
+				))
+			}
+		</div>
+
+		<div class="feedback">
+			<p data-message aria-live="polite"></p>
+			<button type="button" class="action" data-next>Next logo</button>
+		</div>
+	</div>
+
+	<div class="result" data-result hidden>
+		<p class="total" data-total tabindex="-1"></p>
+		<p data-summary></p>
+		<button type="button" class="action" data-again>Play again</button>
+	</div>
+</Dialog>
+
+<script>
+	import { setUpColorGame } from '../scripts/color-game';
+	setUpColorGame();
+</script>
+
+<style>
+	.status,
+	.feedback {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+	}
+
+	.status {
+		margin-top: 8px;
+	}
+
+	.points strong {
+		display: inline-block;
+		min-width: 2ch;
+		color: var(--color-ink);
+		font-size: 24px;
+		font-variant-numeric: tabular-nums;
+		text-align: right;
+	}
+
+	.logo {
+		display: block;
+		width: min(300px, 80%);
+		height: clamp(90px, 22dvh, 170px);
+		margin: 20px auto 16px;
+		overflow: visible;
+	}
+
+	.logo path {
+		fill: var(--logo-fill, transparent);
+		stroke: var(--color-ink);
+		stroke-width: 1.5px;
+		stroke-linejoin: round;
+		vector-effect: non-scaling-stroke;
+	}
+
+	.logo.answered path {
+		transition: fill 0.4s;
+	}
+
+	.question {
+		color: var(--color-ink);
+		font-size: 20px;
+		font-weight: 500;
+		text-align: center;
+		outline: none;
+	}
+
+	.options {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 14px;
+		margin: 20px 0;
+	}
+
+	.option {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		padding: 8px 8px 6px;
+		border: 2px solid transparent;
+		border-radius: var(--radius-tile);
+		background: var(--color-bg);
+		color: var(--color-ink);
+		transition: translate var(--spring);
+	}
+
+	.option:disabled {
+		cursor: default;
+	}
+
+	.option.right,
+	.option.wrong {
+		border-color: var(--color-ink);
+	}
+
+	.option.wrong {
+		border-style: dashed;
+	}
+
+	@media (hover: hover) {
+		.option:enabled:hover {
+			translate: 0 -5px;
+		}
+	}
+
+	.swatch {
+		width: 100%;
+		height: clamp(56px, 11dvh, 88px);
+		border-radius: 10px;
+		background: var(--swatch);
+	}
+
+	.hex {
+		margin-top: 8px;
+		font-weight: 500;
+	}
+
+	.mark {
+		min-height: 18px;
+		font-size: 13px;
+	}
+
+	.feedback {
+		min-height: 60px;
+	}
+
+	.feedback p {
+		flex: 1;
+		color: var(--color-ink);
+		font-weight: 500;
+		line-height: 1.4;
+	}
+
+	.action {
+		flex: none;
+		min-height: 48px;
+		padding: 10px 24px;
+		border-radius: var(--radius-button);
+		background: var(--color-accent);
+		color: var(--color-inverse);
+		font-weight: 500;
+	}
+
+	.action:hover {
+		background: var(--color-ink);
+	}
+
+	/* Keeps its space so the layout does not jump when it appears. */
+	[data-next]:disabled {
+		visibility: hidden;
+	}
+
+	.result {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 20px;
+		padding: 48px 0 24px;
+		line-height: 1.5;
+		text-align: center;
+	}
+
+	.total {
+		color: var(--color-accent);
+		font-family: var(--font-display);
+		font-size: 48px;
+		line-height: 1.2;
+		outline: none;
+	}
+
+	@media (max-width: 809.98px) {
+		.status {
+			margin-top: 0;
+		}
+
+		.logo {
+			height: clamp(70px, 15dvh, 150px);
+			margin: 12px auto 10px;
+		}
+
+		.question {
+			font-size: 16px;
+		}
+
+		.options {
+			grid-template-columns: repeat(2, 1fr);
+			gap: 10px;
+			margin: 14px 0;
+		}
+
+		.swatch {
+			height: clamp(44px, 8dvh, 72px);
+		}
+
+		.feedback {
+			flex-direction: column;
+			align-items: stretch;
+			gap: 10px;
+			text-align: center;
+		}
+
+		.feedback p {
+			flex: none;
+			min-height: 45px;
+		}
+	}
+</style>

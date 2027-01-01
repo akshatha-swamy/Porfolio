@@ -1,0 +1,83 @@
+---
+/** The bubble under the plant: one line about good design per watering, then the flower. */
+const steps = [
+	'Good design starts with a seed: a real problem worth solving.',
+	'It grows by listening to the people who will use it.',
+	'First ideas always have a few holes. Testing helps you find them.',
+	'Every round of feedback makes it stronger.',
+	'And it grows best when design and code grow together.',
+	'A rare monstera flower! Let’s grow something great together.'
+];
+---
+
+<div class="bubble" data-plant-story data-steps={JSON.stringify(steps)}>
+	<div role="status">
+		<p class="step" data-step></p>
+		<p class="hint" data-plant-hint></p>
+	</div>
+	<a href="#contact" data-plant-contact hidden>Say hello</a>
+</div>
+
+<script>
+	import { setUpPlant } from '../scripts/plant';
+	setUpPlant();
+</script>
+
+<style>
+	.bubble {
+		position: absolute;
+		top: 80%;
+		left: 50%;
+		width: 290px;
+		padding: 14px 20px;
+		border-radius: var(--radius-media);
+		background: var(--color-surface);
+		box-shadow: 0 6px 18px rgb(0 0 0 / 0.18);
+		color: var(--color-ink);
+		line-height: 1.45;
+		text-align: center;
+		text-wrap: balance;
+		translate: -50% 0;
+		scale: 0;
+		visibility: hidden;
+		transform-origin: top;
+		transition:
+			scale var(--spring),
+			visibility 0.4s;
+	}
+
+	.bubble:global(.open) {
+		scale: 1;
+		visibility: visible;
+	}
+
+	.bubble::before {
+		position: absolute;
+		bottom: 100%;
+		left: 50%;
+		border: 10px solid transparent;
+		border-bottom-color: var(--color-surface);
+		content: '';
+		translate: -50% 1px;
+	}
+
+	.step {
+		font-size: var(--text-ui);
+		font-weight: 500;
+	}
+
+	.hint {
+		margin-top: 4px;
+		color: var(--color-body);
+		font-size: 13px;
+	}
+
+	a {
+		display: inline-block;
+		padding: 8px 12px 2px;
+		color: var(--color-accent);
+		font-weight: 500;
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+</style>

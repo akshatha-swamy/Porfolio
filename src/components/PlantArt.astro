@@ -1,0 +1,253 @@
+---
+/**
+ * New growth for the plant doodle, drawn in the pixels of its photo (824 x 996).
+ * Each `data-growth` appears after one watering, in order. The big leaves are cut from the photo itself.
+ */
+const photo = '/images/plant_default.webp';
+const growth = [
+	{ stem: 'M400 505 Q300 420 195 490', x: 195, y: 490, turn: -80, size: 0.95, kind: 'baby' },
+	{ stem: 'M425 505 Q560 400 690 480', x: 690, y: 480, turn: 72, size: 1.15, kind: 'young' },
+	{ stem: 'M400 500 Q260 260 100 185', x: 100, y: 185, turn: -72, size: 1.05, kind: 'split' },
+	{ stem: 'M425 500 Q560 240 715 115', x: 715, y: 115, turn: 52, size: 0.85, kind: 'full' },
+	{ stem: 'M410 500 Q420 300 365 125', x: 365, y: 125, turn: -14, size: 1, kind: 'full', mirror: true },
+	{ stem: 'M420 500 Q500 300 555 125', x: 555, y: 125, turn: 12, size: 1, kind: 'flower' }
+];
+---
+
+<svg class="behind" viewBox="0 0 824 996" aria-hidden="true">
+	<defs>
+		<linearGradient id="plant-new-leaf" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#a5d05b"></stop>
+			<stop offset="1" stop-color="#5c9a35"></stop>
+		</linearGradient>
+		<linearGradient id="plant-spathe" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#fffdf3"></stop>
+			<stop offset="1" stop-color="#f0e0ab"></stop>
+		</linearGradient>
+		<clipPath id="plant-split">
+			<path d="M120 320 160 292 200 286 236 308 250 297 268 289 285 289 301 302 302 325 292 342 262 395 232 420 165 460 125 400Z"></path>
+		</clipPath>
+		<clipPath id="plant-full">
+			<path d="M348 240 352 210 415 203 436 186 475 196 478 165 520 133 530 180 560 143 650 133 652 190 615 225 560 263 470 256 440 262 385 265Z"></path>
+		</clipPath>
+	</defs>
+	{
+		growth.map(({ stem, x, y, turn, size, kind, mirror }) => (
+			<g class="growth" data-growth>
+				<path class="stem" d={stem} pathLength="1" />
+				<g transform={`translate(${x} ${y}) rotate(${turn}) scale(${mirror ? -size : size} ${size})`}>
+					<g class="unroll">
+						{kind === 'baby' && (
+							<>
+								<path class="new" d="M0 0C-14 22-62 14-60-34-58-80-22-110 0-140 22-110 58-80 60-34 62 14 14 22 0 0Z" />
+								<path class="veins" d="M0 0V-128M0-20-42-46M0-20 42-46M0-52-36-80M0-52 36-80" />
+							</>
+						)}
+						{kind === 'young' && (
+							<>
+								<path class="new" d="M0 0C-14 22-62 14-60-34-59-52-54-64-47-76L-16-60-40-88C-28-104-12-122 0-140 12-122 30-102 41-86L16-56 50-70C56-56 60-46 60-34 62 14 14 22 0 0Z" />
+								<path class="veins" d="M0 0V-128M0-14-46-34M0-14 46-34M0-74-24-98M0-74 24-98" />
+							</>
+						)}
+						{kind === 'split' && (
+							<g transform="rotate(152) translate(-238 -312)">
+								<image href={photo} width="824" height="996" clip-path="url(#plant-split)" />
+							</g>
+						)}
+						{kind === 'full' && (
+							<g transform="rotate(-63) translate(-455 -245)">
+								<image href={photo} width="824" height="996" clip-path="url(#plant-full)" />
+							</g>
+						)}
+						{kind === 'flower' && (
+							<>
+								<path class="spathe" d="M0 0C-66-22-78-116 2-190 60-136 66-36 0 0Z" />
+								<path class="spadix" d="M0-26 2-122" />
+								<path class="grain" d="M-5-34 -3-120M5-30 7-118" />
+								<path class="spathe" d="M0 0C-52-12-68-54-62-92-44-50-22-28 0-26 22-28 36-48 47-84 54-44 36-10 0 0Z" />
+							</>
+						)}
+					</g>
+				</g>
+			</g>
+		))
+	}
+</svg>
+
+<svg class="front" viewBox="0 -45 824 996" aria-hidden="true">
+	<path class="drop" d="M452 90q-15 24 0 32 15-8 0-32Z"></path>
+	<path class="drop" d="M420 80q-15 24 0 32 15-8 0-32Z"></path>
+	<path class="drop" d="M388 95q-15 24 0 32 15-8 0-32Z"></path>
+	<g class="can">
+		<path class="handle" d="M742-60C850-90 850 80 748 70"></path>
+		<path class="body" d="M620 40 520-36 500-20 610 92Z"></path>
+		<path class="rose" d="M478-14 532-62 544-46 494 4Z"></path>
+		<path class="body" d="M598-70H752L764 96Q764 110 750 110H604Q590 110 590 96Z"></path>
+		<path class="shine" d="M616-46 610 84"></path>
+	</g>
+</svg>
+
+<style>
+	svg {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		overflow: visible;
+		pointer-events: none;
+	}
+
+	/* Above the photo; .behind stays under it, so stems start among the real leaves. */
+	.front {
+		z-index: 1;
+	}
+
+	.stem {
+		fill: none;
+		stroke: #6d9f3c;
+		stroke-width: 9;
+		stroke-linecap: round;
+		stroke-dasharray: 1 2;
+		stroke-dashoffset: 1.1;
+		transition: stroke-dashoffset 0.3s;
+	}
+
+	/* A new monstera leaf starts as a tight roll, then opens. */
+	.unroll {
+		scale: 0 0;
+		transition: scale 0.3s;
+	}
+
+	.growth:global(.grown) .stem {
+		stroke-dashoffset: 0;
+		transition: stroke-dashoffset 0.6s ease-out;
+	}
+
+	.growth:global(.grown) .unroll {
+		scale: 1 1;
+		animation: unroll 1.3s 0.35s ease-out backwards;
+		transition: none;
+	}
+
+	@keyframes unroll {
+		from {
+			scale: 0 0;
+		}
+		40% {
+			scale: 0.14 0.95;
+		}
+		85% {
+			scale: 1.08 1.03;
+		}
+	}
+
+	.new {
+		fill: url(#plant-new-leaf);
+	}
+
+	.veins {
+		fill: none;
+		stroke: #d5ec9f;
+		stroke-width: 4;
+		stroke-linecap: round;
+	}
+
+	.spathe {
+		fill: url(#plant-spathe);
+		stroke: #cdb878;
+		stroke-width: 3;
+	}
+
+	.spadix {
+		stroke: #ecc95c;
+		stroke-width: 26;
+		stroke-linecap: round;
+	}
+
+	.grain {
+		fill: none;
+		stroke: #c99f35;
+		stroke-width: 4;
+		stroke-dasharray: 1 9;
+		stroke-linecap: round;
+	}
+
+	.can {
+		opacity: 0;
+		transform-origin: 670px 20px;
+	}
+
+	.body {
+		fill: var(--color-accent);
+		stroke: var(--color-accent);
+		stroke-width: 8;
+		stroke-linejoin: round;
+	}
+
+	.rose {
+		fill: #6f4242;
+	}
+
+	.handle {
+		fill: none;
+		stroke: #6f4242;
+		stroke-width: 18;
+	}
+
+	.shine {
+		stroke: rgb(255 255 255 / 0.35);
+		stroke-width: 10;
+		stroke-linecap: round;
+	}
+
+	.drop {
+		fill: #5fb4e5;
+		opacity: 0;
+	}
+
+	:global(.watering) .can {
+		animation: pour 1.7s ease-in-out;
+	}
+
+	:global(.watering) .drop {
+		animation: fall 0.45s 0.45s ease-in 2;
+	}
+
+	:global(.watering) .drop:nth-child(2) {
+		animation-delay: 0.58s;
+	}
+
+	:global(.watering) .drop:nth-child(3) {
+		animation-delay: 0.7s;
+	}
+
+	@keyframes pour {
+		0% {
+			opacity: 0;
+			translate: 120px -40px;
+		}
+		22%,
+		78% {
+			opacity: 1;
+			translate: 0 0;
+			rotate: -32deg;
+		}
+		100% {
+			opacity: 0;
+			translate: 120px -40px;
+		}
+	}
+
+	@keyframes fall {
+		from {
+			opacity: 1;
+		}
+		80% {
+			opacity: 1;
+		}
+		to {
+			opacity: 0;
+			translate: 0 380px;
+		}
+	}
+</style>

@@ -1,5 +1,8 @@
 ---
-/** Floating hero object. Press and hold to see its second picture. */
+/**
+ * Floating hero object. Hover to see its second picture.
+ * The default slot goes inside the button, behind the picture. The `after` slot does not float along.
+ */
 import SwapImage from './SwapImage.astro';
 
 export interface DoodleProps {
@@ -11,15 +14,40 @@ export interface DoodleProps {
 	drift?: string;
 	/** How far it sways, in degrees. */
 	tilt?: number;
+	/** Id of the dialog it opens when clicked. */
+	opens?: string;
+	/** Turns painting on the banner on and off when clicked. */
+	paints?: boolean;
+	/** Sends the running cat across the screen when clicked. */
+	callsCat?: boolean;
+	/** Waters the plant when clicked. */
+	waters?: boolean;
+	/** Id of the panel it shows and hides when clicked. */
+	expands?: string;
 }
 type Props = DoodleProps;
-const { name, label, angle = 0, drift = '0 0', tilt = 0 } = Astro.props;
+const { name, label, angle = 0, drift = '0 0', tilt = 0, opens, paints, callsCat, waters, expands } = Astro.props;
 ---
 
 <div class="doodle" style={`--angle: ${angle}deg; --drift: ${drift}; --tilt: ${tilt}deg;`}>
-	<button type="button" aria-label={label} data-cursor="click">
-		<SwapImage name={name} width={206} height={249} on="press" />
+	<button
+		type="button"
+		aria-label={label}
+		data-cursor="click"
+		data-opens={opens}
+		aria-haspopup={opens ? 'dialog' : undefined}
+		data-paint-toggle={paints}
+		data-cat-toggle={callsCat}
+		data-plant-toggle={waters}
+		data-process-toggle={expands ? true : undefined}
+		aria-controls={expands}
+		aria-expanded={expands ? 'false' : undefined}
+		aria-pressed={paints ? 'false' : undefined}
+	>
+		<slot />
+		<SwapImage name={name} width={206} height={249} />
 	</button>
+	<slot name="after" />
 </div>
 
 <style>
@@ -31,6 +59,7 @@ const { name, label, angle = 0, drift = '0 0', tilt = 0 } = Astro.props;
 	}
 
 	button {
+		position: relative;
 		display: block;
 		width: 100%;
 		height: 100%;
@@ -42,7 +71,22 @@ const { name, label, angle = 0, drift = '0 0', tilt = 0 } = Astro.props;
 		-webkit-touch-callout: none;
 	}
 
-	button:active {
+	/* While its brush is in use: stay clickable above the painting, and look picked up. */
+	.doodle:has([aria-pressed='true']) {
+		z-index: 2;
+	}
+
+	/* Keeps an open bubble above the next row. */
+	:global(.doodle:has(> .open)) {
+		z-index: 3;
+	}
+
+	button[aria-pressed='true'] {
+		opacity: 0.35;
+	}
+
+	button:hover,
+	button:focus-visible {
 		animation-play-state: paused;
 	}
 </style>

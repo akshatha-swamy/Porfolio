@@ -1,17 +1,16 @@
 ---
-/** Shows `/images/{name}_default.webp` and swaps it for `{name}_hover.webp` on hover or while pressed. */
+/** Shows `/images/{name}_default.webp` and swaps it for `{name}_hover.webp` on hover or keyboard focus. */
 interface Props {
 	name: string;
 	width: number;
 	height: number;
 	alt?: string;
-	on?: 'hover' | 'press';
 	loading?: 'lazy' | 'eager';
 }
-const { name, width, height, alt = '', on = 'hover', loading } = Astro.props;
+const { name, width, height, alt = '', loading } = Astro.props;
 ---
 
-<span class:list={['swap-image', on]}>
+<span class="swap-image">
 	<img src={`/images/${name}_default.webp`} alt={alt} width={width} height={height} draggable="false" loading={loading} />
 	<img class="second" src={`/images/${name}_hover.webp`} alt="" width={width} height={height} draggable="false" loading={loading} fetchpriority="low" />
 </span>
@@ -35,15 +34,13 @@ const { name, width, height, alt = '', on = 'hover', loading } = Astro.props;
 		opacity: 0;
 	}
 
-	.hover:hover img,
-	:global(:focus-visible) > .hover img,
-	:global(:active) > .press img {
+	.swap-image:hover img,
+	:global(:focus-visible) > .swap-image img {
 		opacity: 0;
 	}
 
-	.hover:hover .second,
-	:global(:focus-visible) > .hover .second,
-	:global(:active) > .press .second {
+	.swap-image:hover .second,
+	:global(:focus-visible) > .swap-image .second {
 		opacity: 1;
 	}
 </style>

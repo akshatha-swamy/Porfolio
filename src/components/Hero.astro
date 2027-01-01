@@ -1,35 +1,52 @@
 ---
+import DesignProcess from './DesignProcess.astro';
+import PlantArt from './PlantArt.astro';
+import PlantStory from './PlantStory.astro';
 import Doodle, { type DoodleProps } from './ui/Doodle.astro';
 
-const top: DoodleProps[] = [
-	{ name: 'headphone', label: 'Headphones: focus mode', angle: 12, drift: '0 8px' },
-	{ name: 'plant', label: 'Plant: creative growth', tilt: 5 },
-	{ name: 'notes', label: 'Sticky notes', angle: -17, drift: '0 6px' }
-];
 const bottom: DoodleProps[] = [
-	{ name: 'paint', label: 'Paint brush: it’s a therapy', angle: -1, drift: '0 6px' },
-	{ name: 'notebook', label: 'Notebook: let’s ideate', drift: '-6px 0' },
-	{ name: 'cat', label: 'Cat: this is how I am', angle: -12, drift: '0 6px' }
+	{ name: 'paint', label: 'Paint brush: it’s a therapy. Paint on the banner', angle: -1, drift: '0 6px', paints: true },
+	{ name: 'notebook', label: 'Notebook: let’s ideate. See how Metelo was designed', drift: '-6px 0', opens: 'notebook' },
+	{ name: 'cat', label: 'Cat: this is how I am. Get a happy message', angle: -12, drift: '0 6px', callsCat: true }
 ];
 ---
 
 <section class="hero" id="top">
-	<div class="row">{top.map((doodle) => <Doodle {...doodle} />)}</div>
+	<div class="row">
+		<Doodle name="headphone" label="Headphones: focus mode. Play my playlist" angle={12} drift="0 8px" opens="playlist" />
+		<Doodle name="plant" label="Plant: creative growth. Water it to help it grow" tilt={5} waters>
+			<PlantArt />
+			<PlantStory slot="after" />
+		</Doodle>
+		<Doodle name="notes" label="Sticky notes. Leave me a note" angle={-17} drift="0 6px" opens="sticky-notes" />
+	</div>
 	<div class="row middle">
-		<Doodle name="file" label="Folder: most used apps" angle={-11} drift="0 6px" />
+		<div class="folder">
+			<Doodle name="file" label="Folder: most used apps. See my design process" angle={-11} drift="0 6px" expands="design-process" />
+			<DesignProcess />
+		</div>
 		<div class="title-block">
 			<h1>AKSHATHA</h1>
 			<p>UI UX Designer | Software Engineer</p>
 		</div>
-		<Doodle name="figma" label="Figma: let’s add color" angle={12} drift="0 -6px" />
+		<Doodle name="figma" label="Figma: let’s add color. Play the logo color game" angle={12} drift="0 -6px" opens="color-game" />
 	</div>
 	<div class="row">{bottom.map((doodle) => <Doodle {...doodle} />)}</div>
+	<canvas data-paint-canvas data-cursor="brush" aria-hidden="true"></canvas>
+	<p class="hint" data-paint-hint role="status"></p>
 </section>
+
+<script>
+	import { setUpBannerPaint } from '../scripts/banner-paint';
+	setUpBannerPaint();
+</script>
 
 <style>
 	.hero {
 		--doodle-height: min(200px, 24svh);
 
+		position: relative;
+		isolation: isolate;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
@@ -53,6 +70,15 @@ const bottom: DoodleProps[] = [
 		gap: 100px;
 	}
 
+	.folder {
+		position: relative;
+	}
+
+	/* Keeps the open panel above everything else in the banner. */
+	:global(.folder:has(> .open)) {
+		z-index: 3;
+	}
+
 	.title-block {
 		text-align: center;
 		white-space: nowrap;
@@ -68,6 +94,39 @@ const bottom: DoodleProps[] = [
 		color: var(--color-ink);
 		font-size: var(--text-label);
 		font-weight: 500;
+	}
+
+	canvas {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		width: 100%;
+		height: 100%;
+		pointer-events: none;
+	}
+
+	canvas:global(.painting) {
+		pointer-events: auto;
+		/* Fingers paint instead of scrolling. */
+		touch-action: pinch-zoom;
+		cursor: url('/images/paint_cursor.png') 3 17, crosshair;
+	}
+
+	.hint {
+		position: absolute;
+		bottom: 16px;
+		z-index: 2;
+		max-width: calc(100% - 32px);
+		padding: 8px 18px;
+		border-radius: var(--radius-pill);
+		background: var(--color-surface);
+		font-size: 14px;
+		text-align: center;
+		pointer-events: none;
+	}
+
+	.hint:empty {
+		padding: 0;
 	}
 
 	@media (max-width: 1199.98px) {

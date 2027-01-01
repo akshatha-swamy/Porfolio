@@ -1,0 +1,218 @@
+---
+/** The design process, opened from the folder: each step flies out of it to its place. */
+interface Step {
+	stage: string;
+	app?: string;
+	logo?: string;
+	/** Line drawing (24 x 24) for steps without an app. */
+	drawing?: string;
+}
+const steps: Step[] = [
+	{ stage: 'Research', drawing: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM15.3 15.3 20.5 20.5M8 10.5h5M10.5 8v5' },
+	{ stage: 'Ideation', app: 'ChatGPT', logo: '/images/ChatGPT-Logo.webp' },
+	{ stage: 'Design & prototype', app: 'Figma', logo: '/images/figma_logo.webp' },
+	{ stage: 'User testing', drawing: 'M9.5 4a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7ZM3 20c0-3.6 2.9-6 6.5-6 1.4 0 2.7.4 3.8 1M14.5 18l2.3 2.3 4.2-4.6' },
+	{ stage: 'Development', app: 'Claude', logo: '/images/claude.webp' },
+	{ stage: 'Debugging', app: 'VS Code', logo: '/images/vs_code.webp' }
+];
+---
+
+<section class="process" id="design-process" data-process aria-labelledby="design-process-title">
+	<h2 id="design-process-title">My design process</h2>
+	<ol>
+		{
+			steps.map(({ stage, app, logo, drawing }) => (
+				<li>
+					<span class="icon" data-process-icon>
+						{logo && <img src={logo} alt="" width="52" height="52" draggable="false" loading="lazy" />}
+						{drawing && <svg viewBox="0 0 24 24" aria-hidden="true"><path d={drawing} /></svg>}
+					</span>
+					<div class="text" data-process-text>
+						<p class="stage">{stage}</p>
+						{app && <p class="app">{app}</p>}
+					</div>
+				</li>
+			))
+		}
+	</ol>
+</section>
+
+<script>
+	import { setUpDesignProcess } from '../scripts/design-process';
+	setUpDesignProcess();
+</script>
+
+<style>
+	.process {
+		position: absolute;
+		top: 50%;
+		left: 100%;
+		--icon: 52px;
+
+		width: 820px;
+		padding: 20px 16px 22px;
+		border-radius: var(--radius-card);
+		background: var(--color-surface);
+		box-shadow: 0 6px 18px rgb(0 0 0 / 0.18);
+		text-align: center;
+		translate: 0 -50%;
+		opacity: 0;
+		visibility: hidden;
+		transition:
+			opacity 0.25s,
+			visibility 0.25s;
+	}
+
+	.process:global(.open) {
+		opacity: 1;
+		visibility: visible;
+	}
+
+	/* Points at the folder. */
+	.process::before {
+		position: absolute;
+		top: 50%;
+		right: 100%;
+		border: 10px solid transparent;
+		border-right-color: var(--color-surface);
+		content: '';
+		translate: 1px -50%;
+	}
+
+	h2 {
+		color: var(--color-accent);
+		font-family: var(--font-display);
+		font-size: 22px;
+	}
+
+	ol {
+		display: grid;
+		grid-template-columns: repeat(6, 1fr);
+		margin-top: 18px;
+	}
+
+	li {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 12px;
+	}
+
+	/* Dashed path from one step to the next. */
+	li:not(:last-child)::after {
+		position: absolute;
+		top: calc(var(--icon) / 2);
+		left: calc(50% + var(--icon) / 2 + 8px);
+		width: calc(100% - var(--icon) - 16px);
+		border-top: 2px dashed var(--color-accent);
+		content: '';
+	}
+
+	.icon {
+		position: relative;
+		z-index: 1;
+		flex: none;
+		width: var(--icon);
+		height: var(--icon);
+		/* Steps wait on top of the folder before they fly out, and must not catch its clicks. */
+		pointer-events: none;
+	}
+
+	img,
+	svg {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+	}
+
+	path {
+		fill: none;
+		stroke: var(--color-accent);
+		stroke-width: 1.7;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.stage {
+		color: var(--color-ink);
+		font-size: 15px;
+		font-weight: 500;
+	}
+
+	.app {
+		margin-top: 4px;
+		color: var(--color-body);
+		font-size: 13px;
+	}
+
+	@media (max-width: 1199.98px) {
+		.process {
+			--icon: 44px;
+
+			width: 580px;
+			padding-inline: 10px;
+		}
+
+		.stage {
+			font-size: 13px;
+		}
+	}
+
+	@media (max-width: 809.98px) {
+		.process {
+			--icon: 32px;
+
+			top: calc(100% - 8px);
+			left: 50%;
+			width: min(320px, calc(100vw - 32px));
+			padding: 14px 24px 16px;
+			translate: -50% 0;
+		}
+
+		.process::before {
+			top: auto;
+			right: auto;
+			bottom: 100%;
+			left: 50%;
+			border-color: transparent transparent var(--color-surface);
+			translate: -50% 1px;
+		}
+
+		ol {
+			grid-template-columns: 1fr;
+			gap: 12px;
+			margin-top: 12px;
+		}
+
+		li {
+			flex-direction: row;
+			gap: 18px;
+			text-align: left;
+		}
+
+		li:not(:last-child)::after {
+			top: calc(100% + 1px);
+			left: calc(var(--icon) / 2 - 1px);
+			width: 0;
+			height: 10px;
+			border-top: 0;
+			border-left: 2px dashed var(--color-accent);
+		}
+
+		.text {
+			display: flex;
+			flex: 1;
+			align-items: baseline;
+			justify-content: space-between;
+		}
+
+		.stage {
+			font-size: 15px;
+		}
+
+		.app {
+			margin-top: 0;
+		}
+	}
+</style>

@@ -161,7 +161,7 @@
 	}
 }
 
-/* Custom cursors: a "Click" pill, and an inverting circle over the toolbox. */
+/* Custom cursors: a "Click" pill, a paint brush, and an inverting circle over the toolbox. */
 .cursor {
 	position: fixed;
 	top: 0;
@@ -189,6 +189,17 @@
 	background: var(--color-inverse);
 	font-size: 0;
 	mix-blend-mode: difference;
+	opacity: 1;
+}
+
+/* Shifted so the bristles, not the middle of the picture, sit on the pointer. */
+.cursor[data-type='brush'] {
+	width: 160px;
+	height: 193px;
+	border-radius: 0;
+	background: url('/images/paint_default.webp') center / contain no-repeat;
+	font-size: 0;
+	translate: 38px -7px;
 	opacity: 1;
 }
 
