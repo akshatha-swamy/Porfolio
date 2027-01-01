@@ -40,6 +40,8 @@ function shrinkOnScroll() {
 	};
 
 	const update = () => {
+		// The page can scroll before the first measurement.
+		if (!ranges.length) return;
 		cards.forEach((card, i) => {
 			const { start, end } = ranges[i];
 			const progress = Math.min(Math.max((scrollY - start) / (end - start), 0), 1);
